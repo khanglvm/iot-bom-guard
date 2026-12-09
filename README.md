@@ -27,13 +27,13 @@ iot-bom-guard/
 ├── 4_analysis_output/iot-bom-guard/   # benchmark_results.json, findings_sarif.json (SARIF 2.1.0), real eval
 ├── pipeline_harness/iot-bom-guard/    # Single-command SafeIoT CI/CD entry point (run.sh)
 ├── tests/                             # Unit & integration test suite
-└── paper/                             # Double-column ACM scientific paper (PDF) & 4m49s pitch video (MP4)
+└── paper/                             # Double-column ACM scientific paper (PDF) & 3m35s pitch video (MP4)
 ```
 
 ## Submission Artifacts
 
 - **Scientific Paper (ACM Double-Column PDF)**: [`paper/iot_bom_guard_acm.pdf`](paper/iot_bom_guard_acm.pdf) (5-page main body plus references and artifact appendix)
-- **Pitch Video (1080p, 4m 49s, official SafeIoT slides template)**: [`paper/iot_bom_guard_pitch.mp4`](paper/iot_bom_guard_pitch.mp4)
+- **Pitch Video (1080p, 3m 35s, official SafeIoT slides template)**: [`paper/iot_bom_guard_pitch.mp4`](paper/iot_bom_guard_pitch.mp4)
 
 ## Quick Start & Reproducibility
 

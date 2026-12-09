@@ -220,6 +220,246 @@
         "geminiChatUrl": null
       },
       "drive": null
+    },
+    {
+      "id": "safeiot-ambient-bed",
+      "kind": "music",
+      "status": "draft",
+      "version": 1,
+      "parentId": null,
+      "createdAt": "2026-12-09T09:43:41.689Z",
+      "service": "gemini-lyria",
+      "model": "lyria-3.5",
+      "prompt": "Subtle modern ambient technology underscore, soft warm analog synth pads, gentle muted minimalist pulse at 94 BPM in G major, clean airy research documentary mood, zero vocals, no harsh percussion, smooth atmospheric background suitable under speech",
+      "params": {
+        "mimeType": "audio/mpeg"
+      },
+      "localPath": "music/safeiot-ambient-bed.wav",
+      "sha256": "0b68eeb51652e19283336fe767403afa5567fed788a4dad1cd9581a98f0e6e2e",
+      "bytes": 3585708,
+      "tags": [
+        "music",
+        "bed",
+        "lyria",
+        "pitch-v2"
+      ],
+      "appLinks": {
+        "stitchUrl": null,
+        "flowUrl": null,
+        "whiskUrl": null,
+        "geminiChatUrl": null
+      },
+      "drive": null
+    },
+    {
+      "id": "v2_s1_hero",
+      "kind": "voice",
+      "status": "draft",
+      "version": 2,
+      "parentId": null,
+      "createdAt": "2026-12-09T09:48:16.150Z",
+      "service": "gemini-tts",
+      "model": "gemini-3.8-flash-tts",
+      "prompt": "Hi, I am Le Vu Minh Khang, and this is IoTBOMGuard, a unified verification framework for IoT Software, Cryptographic, and AI Bills of Materials built for Track 2 of the NSF SafeIoT Center Hackathon. One IoT flash image bundles RTOS libraries, certificates, cryptographic stacks, and TinyML models together. IoTBOMGuard verifies CycloneDX 1.6 and SPDX 3.0 claims directly against real device evidence in under three milliseconds per device.",
+      "params": {
+        "voice": "Charon",
+        "style": null
+      },
+      "localPath": "voice/v2_s1_hero.wav",
+      "sha256": "7b2a3ac2a609ff2ac3711c1c33ea391320b692ee93ce0838533d6aac82d1696d",
+      "bytes": 1412720,
+      "tags": [
+        "voiceover",
+        "pitch-v2",
+        "v2_s1_hero"
+      ],
+      "appLinks": {
+        "stitchUrl": null,
+        "flowUrl": null,
+        "whiskUrl": null,
+        "geminiChatUrl": null
+      },
+      "drive": null
+    },
+    {
+      "id": "v2_s2_silos",
+      "kind": "voice",
+      "status": "draft",
+      "version": 2,
+      "parentId": null,
+      "createdAt": "2026-12-09T09:48:25.044Z",
+      "service": "gemini-tts",
+      "model": "gemini-3.8-flash-tts",
+      "prompt": "Today, IoT supply chain verification runs in isolated silos. An SBOM scanner catches missing packages, yet misses weak TLS 1.0, leaked private keys, and hidden neural networks, reaching only 27.1 percent recall on our benchmark. Even running separate SBOM, CBOM, and AI-BOM checkers together still misses 20.8 percent of defects, because critical failures cross domain boundaries where EU CRA, OMB M-23-02, Matter 1.4, and the EU AI Act collide.",
+      "params": {
+        "voice": "Charon",
+        "style": null
+      },
+      "localPath": "voice/v2_s2_silos.wav",
+      "sha256": "0c028d4b262018701923ad435b39157345e92e93fcabe12533bcc43a66e2dcae",
+      "bytes": 1519280,
+      "tags": [
+        "voiceover",
+        "pitch-v2",
+        "v2_s2_silos"
+      ],
+      "appLinks": {
+        "stitchUrl": null,
+        "flowUrl": null,
+        "whiskUrl": null,
+        "geminiChatUrl": null
+      },
+      "drive": null
+    },
+    {
+      "id": "v2_s3_architecture",
+      "kind": "voice",
+      "status": "draft",
+      "version": 2,
+      "parentId": null,
+      "createdAt": "2026-12-09T09:48:38.850Z",
+      "service": "gemini-tts",
+      "model": "gemini-3.8-flash-tts",
+      "prompt": "IoTBOMGuard drops straight into the four-stage SafeIoT pipeline with zero external Python packages. Stage 2 walks the unpacked firmware while excluding declared BOM files, extracting C library signatures, OpenSSL X.509 and Matter DAC certificates, NIST FIPS 204 post-quantum keys, and TFLite or ONNX hashes. Stage 3 normalizes CycloneDX 1.6 and SPDX 3.0 into one graph and enforces 15 rules: 11 single-domain checks plus four Cross-BOM invariants. X1 flags an embedded AI model with no declared ML runtime. X2 flags crypto primitives with no backing library. X3 catches biometric or vision models paired with cleartext transport. X4 enforces NTIA minimum elements. Stage 4 outputs SARIF 2.1.0 with an explicit three-tier triage boundary.",
+      "params": {
+        "voice": "Charon",
+        "style": null
+      },
+      "localPath": "voice/v2_s3_architecture.wav",
+      "sha256": "bd7b16b203f2fd9c1304c014a22fc16d3bf0dd832841265b7c4a3b4bfad5806e",
+      "bytes": 2447600,
+      "tags": [
+        "voiceover",
+        "pitch-v2",
+        "v2_s3_architecture"
+      ],
+      "appLinks": {
+        "stitchUrl": null,
+        "flowUrl": null,
+        "whiskUrl": null,
+        "geminiChatUrl": null
+      },
+      "drive": null
+    },
+    {
+      "id": "v2_s4_terminal",
+      "kind": "voice",
+      "status": "draft",
+      "version": 2,
+      "parentId": null,
+      "createdAt": "2026-12-09T09:48:48.349Z",
+      "service": "gemini-tts",
+      "model": "gemini-3.8-flash-tts",
+      "prompt": "Running one command, run dot sh, audits all 12 devices automatically. On the ESP32 smart doorbell camera, the vendor's SBOM lists mbedTLS and AES-GCM and hides AI altogether. IoTBOMGuard extracts an undeclared face detection TFLite model, links it to a cleartext HTTP upload endpoint, and triggers Cross-BOM rules X1 and X3 alongside CVE-2024-28960. On the Matter thermostat, it flags a weak RSA-1024 attestation certificate and a missing mbedTLS library. Clean control devices pass with zero false positives.",
+      "params": {
+        "voice": "Charon",
+        "style": null
+      },
+      "localPath": "voice/v2_s4_terminal.wav",
+      "sha256": "1f26d457c4bd857c3cc67575fb373293f595c7cc56a771c28e0bb0daef4d849f",
+      "bytes": 1675280,
+      "tags": [
+        "voiceover",
+        "pitch-v2",
+        "v2_s4_terminal"
+      ],
+      "appLinks": {
+        "stitchUrl": null,
+        "flowUrl": null,
+        "whiskUrl": null,
+        "geminiChatUrl": null
+      },
+      "drive": null
+    },
+    {
+      "id": "v2_s5_upstream",
+      "kind": "voice",
+      "status": "draft",
+      "version": 2,
+      "parentId": null,
+      "createdAt": "2026-12-09T09:48:57.701Z",
+      "service": "gemini-tts",
+      "model": "gemini-3.8-flash-tts",
+      "prompt": "We also ran the extractor live on unmodified upstream open-source repositories. On project-chip connectedhomeip, IoTBOMGuard extracted real Matter Development PAA certificates on prime256v1, detected NIST FIPS 204 ML-DSA-44 post-quantum keys, and flagged bundled development private keys. On tensorflow tflite-micro, it extracted four quantized INT8 and FP32 FlatBuffer models, including person detect and keyword spotting, with exact SHA-256 digests.",
+      "params": {
+        "voice": "Charon",
+        "style": null
+      },
+      "localPath": "voice/v2_s5_upstream.wav",
+      "sha256": "04c2590a81c2daa5ab1a5f5abfaefcd9533789ae92f94dd389cdd15841abd7ca",
+      "bytes": 1584080,
+      "tags": [
+        "voiceover",
+        "pitch-v2",
+        "v2_s5_upstream"
+      ],
+      "appLinks": {
+        "stitchUrl": null,
+        "flowUrl": null,
+        "whiskUrl": null,
+        "geminiChatUrl": null
+      },
+      "drive": null
+    },
+    {
+      "id": "v2_s6_benchmark",
+      "kind": "voice",
+      "status": "draft",
+      "version": 2,
+      "parentId": null,
+      "createdAt": "2026-12-09T09:49:09.346Z",
+      "service": "gemini-tts",
+      "model": "gemini-3.8-flash-tts",
+      "prompt": "Across 12 devices and 48 ground-truth rule instances, F1 climbs from 0.426 for SBOM-only and 0.567 for CBOM-only to 0.884 for the siloed union, and reaches 1.000 with IoTBOMGuard, gaining 20.8 percentage points in recall at 2.78 milliseconds per device with zero false positives on three clean controls. On four adversarial stress tests, we report 2 out of 4 recall. Content scanning catches renamed C-array TFL3 weights and private keys inside config files, while stripped ELF binaries and XOR-masked payloads mark clear static limits for future CFG and QEMU stages.",
+      "params": {
+        "voice": "Charon",
+        "style": null
+      },
+      "localPath": "voice/v2_s6_benchmark.wav",
+      "sha256": "7c040a4077693e21e8cfa162d3237371b8cd9d3dc4ceef95b205d8267c5885e9",
+      "bytes": 2195120,
+      "tags": [
+        "voiceover",
+        "pitch-v2",
+        "v2_s6_benchmark"
+      ],
+      "appLinks": {
+        "stitchUrl": null,
+        "flowUrl": null,
+        "whiskUrl": null,
+        "geminiChatUrl": null
+      },
+      "drive": null
+    },
+    {
+      "id": "v2_s7_closing",
+      "kind": "voice",
+      "status": "draft",
+      "version": 2,
+      "parentId": null,
+      "createdAt": "2026-12-09T09:49:17.144Z",
+      "service": "gemini-tts",
+      "model": "gemini-3.8-flash-tts",
+      "prompt": "IoTBOMGuard gives device makers a pre-signing CI gate, gives auditors unified SARIF evidence mapped to EU CRA, FDA 524B, OMB M-23-02, and the EU AI Act, and plugs directly into the NSF SafeIoT pipeline. The MIT-licensed code, tests, benchmark, and ACM paper are available now at github.com/khanglvm/iot-bom-guard. Thank you.",
+      "params": {
+        "voice": "Charon",
+        "style": null
+      },
+      "localPath": "voice/v2_s7_closing.wav",
+      "sha256": "2d8b367c952c6fbd8590160418ce9251b8919a340483c28ae84d40aec82e57d4",
+      "bytes": 1247120,
+      "tags": [
+        "voiceover",
+        "pitch-v2",
+        "v2_s7_closing"
+      ],
+      "appLinks": {
+        "stitchUrl": null,
+        "flowUrl": null,
+        "whiskUrl": null,
+        "geminiChatUrl": null
+      },
+      "drive": null
     }
   ]
 }
