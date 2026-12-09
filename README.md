@@ -27,8 +27,13 @@ iot-bom-guard/
 ├── 4_analysis_output/iot-bom-guard/   # benchmark_results.json, findings_sarif.json (SARIF 2.1.0), real eval
 ├── pipeline_harness/iot-bom-guard/    # Single-command SafeIoT CI/CD entry point (run.sh)
 ├── tests/                             # Unit & integration test suite
-└── paper/                             # 5-page double-column ACM format scientific paper (PDF)
+└── paper/                             # Double-column ACM scientific paper (PDF) & 4m49s pitch video (MP4)
 ```
+
+## Submission Artifacts
+
+- **Scientific Paper (ACM Double-Column PDF)**: [`paper/iot_bom_guard_acm.pdf`](paper/iot_bom_guard_acm.pdf) (5-page main body plus references and artifact appendix)
+- **Pitch Video (1080p, 4m 49s, official SafeIoT slides template)**: [`paper/iot_bom_guard_pitch.mp4`](paper/iot_bom_guard_pitch.mp4)
 
 ## Quick Start & Reproducibility
 
@@ -68,7 +73,7 @@ print(json.dumps(rep.to_dict(), indent=2))
 | **IoTBOMGuard (Unified)** | **48** | **0** | **0** | **1.000** | **1.000** | **1.000** | **0.000** | **0.000** |
 
 - **Clean Controls**: 3/3 clean devices (Matter 1.4 lock, Zephyr PQC sensor, privacy-compliant Edge-AI hub) produced **0 false positives**.
-- **Runtime**: 40.7 ms total across all 12 devices (**3.39 ms/device**).
+- **Runtime**: 33.4 ms total across all 12 devices (**2.78 ms/device**).
 - **Real Upstream Artifacts**: Tested live against `project-chip/connectedhomeip` development attestation assets (detected `ECDSA-P256` PAA certs, NIST FIPS 204 `ML-DSA-44` keys, and embedded development private keys) and `tensorflow/tflite-micro` models (`keyword_scrambled_8bit.tflite`, `person_detect_vela.tflite`, `person_detect.tflite`, `keyword_scrambled.tflite`).
 - **Adversarial Static-Boundary Stress Suite**: 2/4 (50.0%) recall; catches renamed C-array `TFL3` payloads and `.cfg` key leaks while transparently documenting static blind spots on stripped ELF binaries and XOR-obfuscated payloads.
 
