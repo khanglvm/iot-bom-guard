@@ -1,0 +1,119 @@
+[
+  {
+    "artifact_id": "01_matter_smart_lock_clean",
+    "bom_file": "bom.json",
+    "expected_rules": []
+  },
+  {
+    "artifact_id": "02_esp32_doorbell_camera",
+    "bom_file": "bom.json",
+    "expected_rules": [
+      "A1_SHADOW_AI_MODEL",
+      "C2_DEPRECATED_CRYPTO",
+      "S1_MISSING_COMPONENT",
+      "S4_VULNERABLE_COMPONENT",
+      "X1_AI_RUNTIME_ORPHAN",
+      "X3_SENSITIVE_AI_WEAK_CRYPTO"
+    ]
+  },
+  {
+    "artifact_id": "03_medical_ecg_wearable",
+    "bom_file": "bom.json",
+    "expected_rules": [
+      "A2_MODEL_INTEGRITY_MISMATCH",
+      "A3_MISSING_AI_GOVERNANCE",
+      "C2_DEPRECATED_CRYPTO",
+      "C3_CERT_OR_KEY_DEFECT",
+      "X3_SENSITIVE_AI_WEAK_CRYPTO"
+    ]
+  },
+  {
+    "artifact_id": "04_home_router_openwrt",
+    "bom_file": "bom.json",
+    "expected_rules": [
+      "C1_SHADOW_CRYPTO",
+      "C2_DEPRECATED_CRYPTO",
+      "C3_CERT_OR_KEY_DEFECT",
+      "S2_VERSION_MISMATCH",
+      "S3_PHANTOM_COMPONENT",
+      "S4_VULNERABLE_COMPONENT"
+    ]
+  },
+  {
+    "artifact_id": "05_smart_speaker_kws",
+    "bom_file": "bom.json",
+    "expected_rules": [
+      "A1_SHADOW_AI_MODEL",
+      "C2_DEPRECATED_CRYPTO",
+      "S4_VULNERABLE_COMPONENT",
+      "X1_AI_RUNTIME_ORPHAN",
+      "X3_SENSITIVE_AI_WEAK_CRYPTO",
+      "X4_BOM_FORMAT_SCHEMA_GAP"
+    ]
+  },
+  {
+    "artifact_id": "06_industrial_plc_gateway",
+    "bom_file": "spdx_bom.json",
+    "expected_rules": [
+      "C1_SHADOW_CRYPTO",
+      "C2_DEPRECATED_CRYPTO",
+      "C3_CERT_OR_KEY_DEFECT",
+      "C4_PQC_UNREADINESS",
+      "S4_VULNERABLE_COMPONENT"
+    ]
+  },
+  {
+    "artifact_id": "07_matter_thermostat_bad_dac",
+    "bom_file": "bom.json",
+    "expected_rules": [
+      "C1_SHADOW_CRYPTO",
+      "C2_DEPRECATED_CRYPTO",
+      "C3_CERT_OR_KEY_DEFECT",
+      "S1_MISSING_COMPONENT",
+      "X2_CRYPTO_LIB_ORPHAN"
+    ]
+  },
+  {
+    "artifact_id": "08_edge_ai_camera_onnx",
+    "bom_file": "bom.json",
+    "expected_rules": [
+      "A2_MODEL_INTEGRITY_MISMATCH",
+      "A3_MISSING_AI_GOVERNANCE",
+      "S4_VULNERABLE_COMPONENT"
+    ]
+  },
+  {
+    "artifact_id": "09_zephyr_pqc_sensor_clean",
+    "bom_file": "bom.json",
+    "expected_rules": []
+  },
+  {
+    "artifact_id": "10_smart_hub_voice_llm_clean",
+    "bom_file": "bom.json",
+    "expected_rules": []
+  },
+  {
+    "artifact_id": "11_ip_camera_legacy_ssl",
+    "bom_file": "bom.json",
+    "expected_rules": [
+      "C1_SHADOW_CRYPTO",
+      "C2_DEPRECATED_CRYPTO",
+      "S1_MISSING_COMPONENT",
+      "S4_VULNERABLE_COMPONENT",
+      "X2_CRYPTO_LIB_ORPHAN",
+      "X4_BOM_FORMAT_SCHEMA_GAP"
+    ]
+  },
+  {
+    "artifact_id": "12_smart_meter_shadow_crypto",
+    "bom_file": "bom.json",
+    "expected_rules": [
+      "C1_SHADOW_CRYPTO",
+      "C2_DEPRECATED_CRYPTO",
+      "C4_PQC_UNREADINESS",
+      "S1_MISSING_COMPONENT",
+      "S3_PHANTOM_COMPONENT",
+      "X2_CRYPTO_LIB_ORPHAN"
+    ]
+  }
+]

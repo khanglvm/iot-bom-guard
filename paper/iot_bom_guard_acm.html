@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>IoTBOMGuard: Unified Cross-Domain Verification of SBOM, CBOM, and AI-BOM Artifacts for Consumer and Industrial IoT</title>
+<style>
+  @page {
+    size: letter;
+    margin: 0.72in 0.70in 0.72in 0.70in;
+    @bottom-center {
+      content: counter(page);
+      font-family: "Times New Roman", Times, Georgia, serif;
+      font-size: 8.5pt;
+      color: #222;
+    }
+  }
+  @page :first {
+    @bottom-center { content: none; }
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Times New Roman", Times, Georgia, serif;
+    font-size: 8.8pt;
+    line-height: 1.24;
+    color: #111;
+    margin: 0;
+    padding: 0;
+  }
+  .title-block {
+    text-align: center;
+    margin-bottom: 10pt;
+    padding-bottom: 6pt;
+    border-bottom: 0.6pt solid #bbb;
+  }
+  .venue-tag {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 7.5pt;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #444;
+    margin-bottom: 5pt;
+  }
+  h1.paper-title {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 14.5pt;
+    font-weight: 700;
+    line-height: 1.18;
+    margin: 0 0 6pt 0;
+    color: #000;
+  }
+  .author-block {
+    font-size: 9.5pt;
+    margin-bottom: 2pt;
+  }
+  .affil {
+    font-size: 8.3pt;
+    color: #333;
+  }
+  .two-col {
+    column-count: 2;
+    column-gap: 0.28in;
+    text-align: justify;
+    hyphens: auto;
+  }
+  .abstract-box {
+    margin-bottom: 6pt;
+  }
+  h2 {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 9.8pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    margin: 8.5pt 0 3.5pt 0;
+    color: #000;
+    break-after: avoid;
+  }
+  h3 {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 8.8pt;
+    font-weight: 700;
+    margin: 6pt 0 2.5pt 0;
+    color: #111;
+    break-after: avoid;
+  }
+  p {
+    margin: 0 0 4.5pt 0;
+    text-indent: 9pt;
+  }
+  p.noindent, .abstract-box p {
+    text-indent: 0;
+  }
+  ul, ol {
+    margin: 2pt 0 5pt 0;
+    padding-left: 14pt;
+  }
+  li {
+    margin-bottom: 2pt;
+  }
+  code, pre {
+    font-family: "Menlo", "Courier New", monospace;
+    font-size: 7.4pt;
+  }
+  code {
+    background: #f3f4f6;
+    padding: 0.5pt 2pt;
+    border-radius: 2pt;
+  }
+  .span-all {
+    column-span: all;
+    margin: 6pt 0 7pt 0;
+    break-inside: avoid;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 7.4pt;
+    line-height: 1.18;
+    margin: 3pt 0 5pt 0;
+    break-inside: avoid;
+  }
+  th, td {
+    padding: 2.3pt 3.5pt;
+    border-bottom: 0.45pt solid #ccc;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    border-top: 1pt solid #111;
+    border-bottom: 0.8pt solid #111;
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-weight: 700;
+    background: #f8f9fa;
+  }
+  tr:last-child td {
+    border-bottom: 1pt solid #111;
+  }
+  td.num, th.num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  .caption {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 7.6pt;
+    color: #222;
+    margin-bottom: 3pt;
+    text-align: left;
+  }
+  .caption strong { color: #000; }
+  .figure-box {
+    border: 0.6pt solid #cbd5e1;
+    background: #ffffff;
+    padding: 6pt 7pt;
+    margin: 5pt 0 6pt 0;
+    break-inside: avoid;
+  }
+  .ccs-block {
+    font-size: 7.8pt;
+    line-height: 1.22;
+    margin: 4pt 0 6pt 0;
+    padding-top: 3pt;
+    border-top: 0.4pt solid #ddd;
+  }
+  .refs {
+    font-size: 7.6pt;
+    line-height: 1.18;
+  }
+  .refs p {
+    text-indent: -12pt;
+    padding-left: 12pt;
+    margin-bottom: 2.5pt;
+  }
+  .highlight-row td {
+    background: #eef6ff;
+    font-weight: 700;
+  }
+  .page-break {
+    break-before: page;
+  }
+</style>
+</head>
+<body>
+
+<div class="title-block">
+  <div class="venue-tag">NSF SafeIoT Center Hackathon 2026 &middot; Track 2: IoT SBOM, CBOM, and AI-BOM Verification</div>
+  <h1 class="paper-title">IoTBOMGuard: Unified Cross-Domain Verification of SBOM, CBOM, and AI-BOM Artifacts for Consumer and Industrial IoT</h1>
+  <div class="author-block"><strong>Le Vu Minh Khang</strong></div>
+  <div class="affil">Independent Security Engineer &middot; Ho Chi Minh City, Vietnam &middot; <code>levuminhkhang@gmail.com</code> &middot; <code>https://github.com/khanglvm/iot-bom-guard</code></div>
+</div>
+
+<div class="two-col">
+
+  <div class="abstract-box">
+    <h2>Abstract</h2>
+    <p>Connected devices increasingly ship third-party RTOS libraries, cryptographic stacks, attestation certificates, and on-device TinyML models inside a single firmware image. Regulatory mandates including the EU Cyber Resilience Act (CRA), US Executive Order 14028, FDA Section 524B, OMB M-23-02, and EU AI Act Annex IV now require manufacturers to disclose Software, Cryptographic, and AI Bills of Materials (SBOM, CBOM, and AI-BOM). Yet existing verification tools inspect only one BOM domain at a time. Siloed checks miss cross-domain supply-chain defects: an undocumented biometric vision model paired with cleartext HTTP telemetry, a CBOM algorithm with no backing crypto library in the SBOM, or an embedded TinyML FlatBuffer whose inference runtime is omitted from software disclosure.</p>
+    <p>We present <strong>IoTBOMGuard</strong>, an open-source, zero-dependency verification framework engineered directly for the SafeIoT Supply-Chain CI/CD Pipeline. IoTBOMGuard independently extracts software, cryptographic, X.509/Matter certificate, key-leak, and embedded model (<code>.tflite</code>, <code>.onnx</code>, <code>.gguf</code>, <code>.safetensors</code>, and C weight arrays) evidence from device artifacts, normalizes CycloneDX 1.6 and SPDX 3.0 manifests into a unified graph, and evaluates 15 formal rules spanning SBOM, CBOM, AI-BOM, and four novel Cross-BOM consistency invariants. On a 12-device benchmark (48 ground-truth rule instances across 9 defective devices and 3 clean controls), IoTBOMGuard achieves 1.000 precision, 1.000 recall (F1 = 1.000, FPR = 0.000) in 33.4 ms total (2.78 ms/device), outperforming the union of siloed SBOM+CBOM+AI-BOM checkers by +20.8 percentage points in recall (0.792 to 1.000). Live runs against upstream Matter SDK attestation assets (<code>connectedhomeip</code>) and <code>tflite-micro</code> models confirm real-world detection of ECDSA P-256 PAA certificates, NIST FIPS 204 ML-DSA-44 post-quantum keys, embedded dev keys, and quantized vision/audio models. We also evaluate four adversarial evasion cases (50.0% recall) to quantify static analysis boundaries transparently.</p>
+  </div>
+
+  <div class="ccs-block">
+    <strong>CCS Concepts:</strong> Security and privacy &rarr; Embedded systems security; Software and application security; Cryptography.<br/>
+    <strong>Keywords:</strong> IoT supply chain, SBOM, CBOM, AI-BOM, CycloneDX 1.6, SPDX 3.0, Matter, TinyML, continuous verification, SafeIoT.
+  </div>
+
+  <h2>1. Introduction</h2>
+  <p class="noindent">Consumer and industrial IoT devices combine three tightly coupled layers inside constrained flash images: embedded software stacks (RTOS kernels, TCP/IP stacks, TLS libraries), cryptographic assets (ciphers, TLS configurations, device attestation certificates), and on-device machine learning models (wake-word audio detectors, person/face vision classifiers, medical ECG inference). When a manufacturer ships a Bill of Materials, auditors and regulators must know not merely whether the JSON file conforms to a schema, but whether every declared claim matches the technical evidence inside the device.</p>
+
+  <p>Current supply-chain verification tooling breaks down across three gaps:</p>
+  <ol>
+    <li><strong>Single-domain silos:</strong> Tools such as JBomAudit [1], Syft, and Trivy audit software dependencies but ignore cryptographic configurations, X.509 certificates, and embedded ML models. Conversely, CBOM scanners miss undeclared crypto libraries in the SBOM, and ML registries cannot check whether biometric inference runs over cleartext transport.</li>
+    <li><strong>Schema validation without device grounding:</strong> Checking that a CycloneDX or SPDX document parses cleanly cannot catch version lies (declaring patched <code>openssl 3.0.15</code> while shipping vulnerable <code>3.0.10</code>), phantom packages, hardcoded private keys, or tampered <code>.tflite</code> SHA-256 digests.</li>
+    <li><strong>Unmeasured cross-domain risk:</strong> In IoT systems, the highest-impact security and privacy risks emerge at the intersection of BOMs. A camera running an undeclared <code>person_detect</code> TinyML model over <code>http://</code> violates both EU AI Act Annex IV transparency and EU CRA confidentiality requirements simultaneously.</li>
+  </ol>
+
+  <p><strong>Contributions.</strong> This paper makes four concrete contributions to the SafeIoT continuous supply-chain pipeline:</p>
+  <ul>
+    <li><strong>Formal 15-Rule Unified Taxonomy (Section 3):</strong> Defines verifiable defect classes across SBOM (<code>S1-S4</code>), CBOM (<code>C1-C4</code>), AI-BOM (<code>A1-A3</code>), and four novel Cross-BOM invariants (<code>X1-X4</code>), mapped to NTIA, EO 14028, EU CRA, FDA 524B, OMB M-23-02, NIST IR 8547, NIST SP 800-131A, Matter 1.4, and EU AI Act Annex IV, with explicit triage into <em>Automated</em>, <em>Hybrid Manual</em>, and <em>Unverifiable Static</em> categories.</li>
+    <li><strong>Multi-Domain Evidence Extractor &amp; Normalizer (Section 4):</strong> Independently parses ELF/firmware strings, build manifests, OpenSSL X.509/Matter DAC certificates, NIST FIPS 204 ML-DSA OIDs, PEM/hardcoded key leaks, TFLite <code>TFL3</code> FlatBuffers, ONNX/GGUF/SafeTensors binaries, and C weight arrays, normalizing CycloneDX 1.6 and SPDX 3.0 manifests into a single verification graph.</li>
+    <li><strong>Empirical Evaluation &amp; Baseline Ablation (Section 5):</strong> Benchmarks IoTBOMGuard against SBOM-only, CBOM-only, AI-BOM-only, and siloed-union baselines on 12 IoT devices (including 3 clean controls), live upstream Matter SDK and TFLite-Micro artifacts, and 4 adversarial static-evasion stress cases.</li>
+    <li><strong>Drop-In SafeIoT Pipeline Artifact:</strong> Ships MIT-licensed under the exact four-stage layout of <code>safeiot-supply-chain-pipeline</code> with SARIF 2.1.0 CI/CD output and single-command reproducibility (<code>./pipeline_harness/iot-bom-guard/run.sh</code>).</li>
+  </ul>
+
+  <h2>2. Problem Definition and Threat Model</h2>
+  <p class="noindent">We consider an IoT verification scenario where an auditor, regulator, or enterprise buyer receives a pair <code>(A, B)</code>: an unpacked device firmware image or SDK build tree <code>A</code> and a vendor-supplied BOM document <code>B</code> in CycloneDX 1.6 or SPDX 3.0 format. We model two practical threat actors:</p>
+  <ul>
+    <li><strong>Negligent or stale OEM build pipelines:</strong> Vendor CI generates an SBOM from top-level package manifests while static C libraries (<code>mbedtls</code>, <code>zlib</code>), legacy TLS flags, test keys, or third-party vendor blobs (TinyML models) are linked directly into firmware without updating BOMs.</li>
+    <li><strong>Deceptive or compliance-gaming suppliers:</strong> A supplier edits BOM versions to hide known CVEs (e.g., declaring <code>busybox 1.36.1</code> while shipping <code>1.35.0</code>), omits biometric on-device AI models to avoid EU AI Act Annex IV scrutiny, or inserts phantom secure libraries (<code>wolfssl</code>) never compiled into the binary.</li>
+  </ul>
+  <p><strong>Verification Goal.</strong> Given <code>(A, B)</code>, produce an evidence-backed set of findings <code>F</code> identifying (i) single-domain omissions, fabrications, integrity drift, and weak primitives, and (ii) cross-domain inconsistencies between software, crypto, and AI claims, while maintaining zero false positives on compliant devices and clearly marking properties that static analysis cannot decide.</p>
+
+  <div class="span-all figure-box">
+    <div class="caption"><strong>Figure 1:</strong> End-to-end architecture of <strong>IoTBOMGuard</strong> mapped directly onto the four stages of the NSF SafeIoT Supply-Chain Pipeline (<code>1_analysis_object</code> through <code>4_analysis_output</code>), highlighting cross-domain invariant solving across SBOM, CBOM, and AI-BOM evidence.</div>
+    <svg viewBox="0 0 820 176" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="IoTBOMGuard 4-stage pipeline diagram">
+      <defs>
+        <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+        </marker>
+      </defs>
+      <!-- Stage 1 -->
+      <rect x="6" y="14" width="168" height="148" rx="6" fill="#f8fafc" stroke="#334155" stroke-width="1.2"/>
+      <rect x="6" y="14" width="168" height="22" rx="5" fill="#1e293b"/>
+      <text x="90" y="29" text-anchor="middle" fill="#fff" font-family="Helvetica,Arial,sans-serif" font-size="9.5" font-weight="700">1. Analysis Object</text>
+      <rect x="16" y="46" width="148" height="32" rx="4" fill="#e2e8f0" stroke="#64748b" stroke-width="0.8"/>
+      <text x="90" y="60" text-anchor="middle" fill="#0f172a" font-family="Helvetica,Arial,sans-serif" font-size="8.5" font-weight="700">IoT Artifact (A)</text>
+      <text x="90" y="72" text-anchor="middle" fill="#334155" font-family="Helvetica,Arial,sans-serif" font-size="7.5">ELF/bin, certs, configs, .tflite/.onnx</text>
+      <rect x="16" y="88" width="148" height="32" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="0.8"/>
+      <text x="90" y="102" text-anchor="middle" fill="#1e3a8a" font-family="Helvetica,Arial,sans-serif" font-size="8.5" font-weight="700">Declared BOM (B)</text>
+      <text x="90" y="114" text-anchor="middle" fill="#1e40af" font-family="Helvetica,Arial,sans-serif" font-size="7.5">CycloneDX 1.6 / SPDX 3.0 JSON</text>
+      <text x="90" y="146" text-anchor="middle" fill="#475569" font-family="Helvetica,Arial,sans-serif" font-size="7.3">12 benchmark + upstream SDKs</text>
+
+      <!-- Arrow 1->2 -->
+      <line x1="174" y1="88" x2="198" y2="88" stroke="#1e293b" stroke-width="1.4" marker-end="url(#arr)"/>
+
+      <!-- Stage 2 -->
+      <rect x="202" y="14" width="186" height="148" rx="6" fill="#f8fafc" stroke="#334155" stroke-width="1.2"/>
+      <rect x="202" y="14" width="186" height="22" rx="5" fill="#0f766e"/>
+      <text x="295" y="29" text-anchor="middle" fill="#fff" font-family="Helvetica,Arial,sans-serif" font-size="9.5" font-weight="700">2. Preprocess &amp; Extract</text>
+      <rect x="212" y="44" width="166" height="25" rx="3" fill="#fff" stroke="#94a3b8" stroke-width="0.8"/>
+      <text x="295" y="55" text-anchor="middle" fill="#0f172a" font-family="Helvetica,Arial,sans-serif" font-size="8" font-weight="700">Software Evidence Extractor</text>
+      <text x="295" y="65" text-anchor="middle" fill="#475569" font-family="Helvetica,Arial,sans-serif" font-size="7">ELF strings, CMake, manifests (21 libs)</text>
+      <rect x="212" y="75" width="166" height="25" rx="3" fill="#fff" stroke="#94a3b8" stroke-width="0.8"/>
+      <text x="295" y="86" text-anchor="middle" fill="#0f172a" font-family="Helvetica,Arial,sans-serif" font-size="8" font-weight="700">Crypto &amp; X.509/PQC Extractor</text>
+      <text x="295" y="96" text-anchor="middle" fill="#475569" font-family="Helvetica,Arial,sans-serif" font-size="7">OpenSSL certs, Matter DAC, ML-DSA OID, keys</text>
+      <rect x="212" y="106" width="166" height="25" rx="3" fill="#fff" stroke="#94a3b8" stroke-width="0.8"/>
+      <text x="295" y="117" text-anchor="middle" fill="#0f172a" font-family="Helvetica,Arial,sans-serif" font-size="8" font-weight="700">AI / TinyML Model Extractor</text>
+      <text x="295" y="127" text-anchor="middle" fill="#475569" font-family="Helvetica,Arial,sans-serif" font-size="7">TFL3 FlatBuffer, ONNX, C-arrays, SHA-256</text>
+      <text x="295" y="150" text-anchor="middle" fill="#0f766e" font-family="Helvetica,Arial,sans-serif" font-size="7.3" font-weight="700">BOM files excluded (independent grounding)</text>
+
+      <!-- Arrow 2->3 -->
+      <line x1="388" y1="88" x2="412" y2="88" stroke="#1e293b" stroke-width="1.4" marker-end="url(#arr)"/>
+
+      <!-- Stage 3 -->
+      <rect x="416" y="14" width="212" height="148" rx="6" fill="#f8fafc" stroke="#334155" stroke-width="1.2"/>
+      <rect x="416" y="14" width="212" height="22" rx="5" fill="#1d4ed8"/>
+      <text x="522" y="29" text-anchor="middle" fill="#fff" font-family="Helvetica,Arial,sans-serif" font-size="9.5" font-weight="700">3. Unified Security Analysis</text>
+      <rect x="426" y="44" width="192" height="22" rx="3" fill="#eff6ff" stroke="#3b82f6" stroke-width="0.8"/>
+      <text x="522" y="58" text-anchor="middle" fill="#1e3a8a" font-family="Helvetica,Arial,sans-serif" font-size="8" font-weight="700">CycloneDX 1.6 / SPDX 3.0 Normalizer</text>
+      <rect x="426" y="72" width="60" height="36" rx="3" fill="#fff" stroke="#64748b" stroke-width="0.8"/>
+      <text x="456" y="86" text-anchor="middle" fill="#0f172a" font-family="Helvetica,Arial,sans-serif" font-size="7.8" font-weight="700">SBOM</text>
+      <text x="456" y="98" text-anchor="middle" fill="#475569" font-family="Helvetica,Arial,sans-serif" font-size="7">S1-S4 + CVE</text>
+      <rect x="492" y="72" width="60" height="36" rx="3" fill="#fff" stroke="#64748b" stroke-width="0.8"/>
+      <text x="522" y="86" text-anchor="middle" fill="#0f172a" font-family="Helvetica,Arial,sans-serif" font-size="7.8" font-weight="700">CBOM</text>
+      <text x="522" y="98" text-anchor="middle" fill="#475569" font-family="Helvetica,Arial,sans-serif" font-size="7">C1-C4 + PQC</text>
+      <rect x="558" y="72" width="60" height="36" rx="3" fill="#fff" stroke="#64748b" stroke-width="0.8"/>
+      <text x="588" y="86" text-anchor="middle" fill="#0f172a" font-family="Helvetica,Arial,sans-serif" font-size="7.8" font-weight="700">AI-BOM</text>
+      <text x="588" y="98" text-anchor="middle" fill="#475569" font-family="Helvetica,Arial,sans-serif" font-size="7">A1-A3 Gov</text>
+      <rect x="426" y="114" width="192" height="38" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="1"/>
+      <text x="522" y="128" text-anchor="middle" fill="#92400e" font-family="Helvetica,Arial,sans-serif" font-size="8.2" font-weight="700">Cross-BOM Invariant Solver (X1-X4)</text>
+      <text x="522" y="141" text-anchor="middle" fill="#78350f" font-family="Helvetica,Arial,sans-serif" font-size="7">AI&harr;SBOM Runtime | CBOM&harr;SBOM Lib | AI&harr;Crypto Privacy</text>
+
+      <!-- Arrow 3->4 -->
+      <line x1="628" y1="88" x2="652" y2="88" stroke="#1e293b" stroke-width="1.4" marker-end="url(#arr)"/>
+
+      <!-- Stage 4 -->
+      <rect x="656" y="14" width="158" height="148" rx="6" fill="#f8fafc" stroke="#334155" stroke-width="1.2"/>
+      <rect x="656" y="14" width="158" height="22" rx="5" fill="#7c2d12"/>
+      <text x="735" y="29" text-anchor="middle" fill="#fff" font-family="Helvetica,Arial,sans-serif" font-size="9.5" font-weight="700">4. Analysis Output</text>
+      <rect x="666" y="45" width="138" height="26" rx="3" fill="#fff" stroke="#94a3b8" stroke-width="0.8"/>
+      <text x="735" y="56" text-anchor="middle" fill="#0f172a" font-family="Helvetica,Arial,sans-serif" font-size="7.8" font-weight="700">SARIF 2.1.0 CI/CD</text>
+      <text x="735" y="66" text-anchor="middle" fill="#475569" font-family="Helvetica,Arial,sans-serif" font-size="7">GitHub Code Scanning ready</text>
+      <rect x="666" y="77" width="138" height="26" rx="3" fill="#fff" stroke="#94a3b8" stroke-width="0.8"/>
+      <text x="735" y="88" text-anchor="middle" fill="#0f172a" font-family="Helvetica,Arial,sans-serif" font-size="7.8" font-weight="700">Structured JSON Audit</text>
+      <text x="735" y="98" text-anchor="middle" fill="#475569" font-family="Helvetica,Arial,sans-serif" font-size="7">Mandate tags + file evidence</text>
+      <rect x="666" y="109" width="138" height="43" rx="3" fill="#f1f5f9" stroke="#64748b" stroke-width="0.8"/>
+      <text x="735" y="122" text-anchor="middle" fill="#0f172a" font-family="Helvetica,Arial,sans-serif" font-size="7.8" font-weight="700">3-Tier Triage Boundary</text>
+      <text x="735" y="134" text-anchor="middle" fill="#334155" font-family="Helvetica,Arial,sans-serif" font-size="7">Automated | Hybrid Manual</text>
+      <text x="735" y="145" text-anchor="middle" fill="#334155" font-family="Helvetica,Arial,sans-serif" font-size="7">| Unverifiable Static</text>
+    </svg>
+  </div>
+
+  <h2>3. Unified Verification Taxonomy</h2>
+  <p class="noindent">Table 1 defines IoTBOMGuard's 15-rule taxonomy across four verification domains. Unlike flat schema linters, each rule specifies its severity, regulatory mandate alignment, and verification automation tier:</p>
+  <ul>
+    <li><strong>Automated (13 rules):</strong> Deterministically decidable from firmware/SDK artifacts and normalized BOM documents without human guesswork.</li>
+    <li><strong>Hybrid Manual (2 rules: <code>S3</code>, <code>A3</code>):</strong> Automatically flagged when evidence is absent (e.g., a declared library compiled out by dead-code elimination, or missing AI dataset/privacy fields), then escalated for vendor attestation review.</li>
+    <li><strong>Unverifiable Static (explicitly reported in every audit):</strong> Hardware root-of-trust key isolation (TEE/SE fuses), cloud-hosted model weights fetched post-boot, and legal dataset licensing consent cannot be proved solely from static firmware and are surfaced explicitly rather than silently passed.</li>
+  </ul>
+
+  <div class="span-all">
+    <div class="caption"><strong>Table 1:</strong> Formal 15-rule Unified IoT Supply-Chain Verification Taxonomy spanning SBOM, CBOM, AI-BOM, and Cross-BOM invariants.</div>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:17%">Rule ID</th>
+          <th style="width:9%">Domain</th>
+          <th style="width:8%">Sev.</th>
+          <th style="width:11%">Triage</th>
+          <th style="width:20%">Regulatory Mandates</th>
+          <th style="width:35%">Verification Condition (Declared BOM vs. Device Evidence)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><code>S1_MISSING_COMPONENT</code></td><td>SBOM</td><td>HIGH</td><td>Automated</td><td>NTIA, EO 14028, CRA, FDA</td><td>Software library/runtime extracted from artifact is omitted from SBOM.</td></tr>
+        <tr><td><code>S2_VERSION_MISMATCH</code></td><td>SBOM</td><td>HIGH</td><td>Automated</td><td>NTIA, CRA, NIST SSDF</td><td>Declared SBOM version disagrees with extracted binary/manifest version.</td></tr>
+        <tr><td><code>S3_PHANTOM_COMPONENT</code></td><td>SBOM</td><td>MED</td><td>Hybrid</td><td>NTIA, OMB M-22-18</td><td>SBOM declares a component with zero supporting artifact evidence.</td></tr>
+        <tr><td><code>S4_VULNERABLE_COMPONENT</code></td><td>SBOM</td><td>CRIT</td><td>Automated</td><td>CRA, FDA 524B, SSDF</td><td>Extracted or declared version matches known IoT CVE (10 core stacks).</td></tr>
+        <tr><td><code>C1_SHADOW_CRYPTO</code></td><td>CBOM</td><td>HIGH</td><td>Automated</td><td>OMB M-23-02, NSM-10</td><td>Primitive/protocol/curve observed in artifact is missing from CBOM.</td></tr>
+        <tr><td><code>C2_DEPRECATED_CRYPTO</code></td><td>CBOM</td><td>CRIT</td><td>Automated</td><td>NIST SP 800-131A, CRA</td><td>MD5, SHA-1, RC4, 3DES, DES, AES-ECB, RSA&lt;2048, TLS&lt;1.2, or cleartext.</td></tr>
+        <tr><td><code>C3_CERT_OR_KEY_DEFECT</code></td><td>CBOM</td><td>CRIT</td><td>Automated</td><td>Matter 1.4, CRA, FDA</td><td>Hardcoded private key/IV, expired/weak cert, or non-P256 Matter DAC.</td></tr>
+        <tr><td><code>C4_PQC_UNREADINESS</code></td><td>CBOM</td><td>MED</td><td>Automated</td><td>OMB M-23-02, IR 8547</td><td>Asymmetric public-key crypto lacks quantum security level &amp; PQC plan.</td></tr>
+        <tr><td><code>A1_SHADOW_AI_MODEL</code></td><td>AI-BOM</td><td>HIGH</td><td>Automated</td><td>EU AI Act Annex IV</td><td>Embedded model binary or C weight array absent from declared AI-BOM.</td></tr>
+        <tr><td><code>A2_MODEL_INTEGRITY_MISMATCH</code></td><td>AI-BOM</td><td>HIGH</td><td>Automated</td><td>EU AI Act, CDX ML-BOM</td><td>Declared SHA-256 digest, format, or quantization disagrees with model.</td></tr>
+        <tr><td><code>A3_MISSING_AI_GOVERNANCE</code></td><td>AI-BOM</td><td>MED</td><td>Hybrid</td><td>EU AI Act, SPDX 3.0 AI</td><td>AI-BOM omits training dataset provenance, intended use, or privacy risk.</td></tr>
+        <tr class="highlight-row"><td><code>X1_AI_RUNTIME_ORPHAN</code></td><td>CROSS</td><td>HIGH</td><td>Automated</td><td>CRA, EU AI Act</td><td>Embedded/declared AI model lacks ML runtime in SBOM (e.g., tflite-micro).</td></tr>
+        <tr class="highlight-row"><td><code>X2_CRYPTO_LIB_ORPHAN</code></td><td>CROSS</td><td>HIGH</td><td>Automated</td><td>OMB M-23-02, CRA</td><td>CBOM primitives lack any backing crypto library in SBOM (e.g., mbedtls).</td></tr>
+        <tr class="highlight-row"><td><code>X3_SENSITIVE_AI_WEAK_CRYPTO</code></td><td>CROSS</td><td>CRIT</td><td>Automated</td><td>EU AI Act, CRA, FDA</td><td>Vision/voice/medical Edge-AI paired with cleartext or weak encryption.</td></tr>
+        <tr class="highlight-row"><td><code>X4_BOM_FORMAT_SCHEMA_GAP</code></td><td>CROSS</td><td>MED</td><td>Automated</td><td>NTIA, CDX 1.6, SPDX 3.0</td><td>BOM omits mandatory supplier, timestamp, serial/ID, or dependency graph.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>4. System Design and Implementation</h2>
+  <p class="noindent">IoTBOMGuard is implemented in zero-dependency Python 3.9+ (plus standard <code>openssl</code> CLI for X.509 parsing) across the four SafeIoT pipeline stages shown in Figure 1.</p>
+
+  <h3>4.1 Independent Multi-Domain Extraction (Stage 2)</h3>
+  <p class="noindent">To prevent circular confirmation, <code>extractor.py</code> strictly excludes all declared BOM files (<code>*bom*.json</code>, <code>*sbom*</code>, <code>*cbom*</code>, <code>*aibom*</code>) before walking the device artifact tree. Three specialized extractors run in a single pass:</p>
+  <ul>
+    <li><strong>Software Evidence:</strong> Scans ELF/firmware blobs, build configurations (<code>CMakeLists.txt</code>, <code>Kconfig</code>, <code>idf_component.yml</code>), and JSON manifests against 21 curated IoT component signatures (<code>mbedtls</code>, <code>openssl</code>, <code>wolfssl</code>, <code>tinycrypt</code>, <code>busybox</code>, <code>lwip</code>, <code>freertos</code>, <code>zephyr</code>, <code>esp-idf</code>, <code>connectedhomeip</code>, <code>tflite-micro</code>, <code>cmsis-nn</code>, <code>onnxruntime</code>, <code>dropbear</code>, <code>mosquitto</code>, <code>paho-mqtt</code>, <code>curl</code>, <code>zlib</code>, <code>cjson</code>, <code>sqlite</code>, <code>opencv</code>).</li>
+    <li><strong>Cryptographic, Certificate, and PQC Evidence:</strong> Invokes <code>openssl x509</code> on <code>.pem</code>/<code>.crt</code>/<code>.der</code> certificates to extract subject, issuer, key algorithm, bit length, curve, signature hash, expiry, and Matter CSA OID arc (<code>1.3.6.1.4.1.37244</code>). Detects PEM private keys, hardcoded hex keys/IVs, deprecated ciphers/TLS versions, cleartext telemetry endpoints, and NIST FIPS 203/204/205 post-quantum primitives including raw DER PKCS#8 OIDs for <code>ML-DSA-44/65/87</code> (<code>2.16.840.1.101.3.4.3.17-19</code>).</li>
+    <li><strong>AI and TinyML Evidence:</strong> Inspects <code>.tflite</code> FlatBuffer headers (verifying <code>TFL3</code> magic at bytes 4..8, computing exact SHA-256, and detecting <code>INT8</code>/<code>FP16</code>/<code>FP32</code> quantization from tensor/metadata markers), <code>.onnx</code>, <code>.gguf</code>, <code>.safetensors</code>, and embedded C weight arrays containing serialized <code>0x54,0x46,0x4c,0x33</code> bytes. Tags privacy-sensitive modalities (vision, face, voice/keyword, biometric, ECG/medical) to feed cross-domain privacy checks.</li>
+  </ul>
+
+  <h3>4.2 Normalization and Cross-BOM Verification (Stage 3)</h3>
+  <p class="noindent"><code>verifier.py</code> normalizes both CycloneDX 1.6 (<code>components[]</code> typed as <code>library</code>, <code>cryptographic-asset</code>, or <code>machine-learning-model</code>) and SPDX 3.0 (<code>packages</code>, <code>cryptoAssets</code>, <code>aiModels</code>) into a canonical <code>NormalizedBOM</code> representation. Algorithm aliases (e.g., <code>prime256v1</code> &rarr; <code>ECDSA-P256</code>, <code>TLSv1.0</code> &rarr; <code>TLS-1.0</code>) are canonicalized before set comparison.</p>
+
+  <p>After evaluating single-domain rules (<code>S1-S4</code>, <code>C1-C4</code>, <code>A1-A3</code>), including an offline deterministic IoT CVE matcher covering 10 critical firmware vulnerabilities (such as CVE-2024-28960 in mbedTLS, CVE-2024-5535 in OpenSSL, CVE-2022-48174 in BusyBox, and CVE-2023-48795 Terrapin in Dropbear), the <strong>Cross-BOM Invariant Solver</strong> evaluates four relational constraints across domains:</p>
+  <ul>
+    <li><strong>Invariant X1 (AI &harr; SBOM):</strong> If any AI model exists in firmware or AI-BOM, the SBOM must declare at least one recognized ML inference runtime (<code>tflite-micro</code>, <code>cmsis-nn</code>, <code>onnxruntime</code>, <code>opencv</code>, etc.).</li>
+    <li><strong>Invariant X2 (CBOM &harr; SBOM):</strong> If non-trivial cryptographic primitives appear in CBOM or firmware, the SBOM must declare a backing cryptographic library (<code>mbedtls</code>, <code>openssl</code>, <code>wolfssl</code>, <code>tinycrypt</code>, etc.).</li>
+    <li><strong>Invariant X3 (AI &harr; CBOM Privacy):</strong> If an embedded model processes sensitive biometric, audio, camera, or medical signals, the device must pair it with verified TLS &ge; 1.2 or AEAD encryption and zero cleartext/deprecated transport.</li>
+    <li><strong>Invariant X4 (Minimum Elements):</strong> Enforces NTIA/CycloneDX/SPDX baseline structural completeness (supplier, timestamp, unique serial/SPDX ID, and dependency graph).</li>
+  </ul>
+
+  <h3>4.3 CI/CD Integration and SARIF 2.1.0 Output (Stage 4)</h3>
+  <p class="noindent">Every run writes a machine-readable JSON audit (<code>benchmark_results.json</code>) and a standards-compliant <strong>SARIF 2.1.0</strong> file (<code>findings_sarif.json</code>) mapping each finding to its rule metadata, severity, regulatory mandates, and automation tier. Because the pipeline requires zero network calls at runtime and completes in milliseconds, it integrates directly into GitHub Actions or the SafeIoT continuous evaluation harness via <code>./pipeline_harness/iot-bom-guard/run.sh</code>.</p>
+
+  <h2>5. Evaluation</h2>
+  <p class="noindent">We evaluate IoTBOMGuard along three complementary axes: (1) a controlled 12-device multi-domain benchmark with ground-truth defect labels and baseline ablation, (2) live extraction on real upstream Matter SDK and TFLite-Micro artifacts, and (3) an adversarial static-evasion stress test.</p>
+
+  <h3>5.1 12-Device Benchmark and Baseline Comparison</h3>
+  <p class="noindent">Our benchmark corpus (<code>generate_benchmark.py</code>) comprises 12 realistic IoT artifacts spanning consumer smart home, medical IoT, networking, and industrial gateways: 9 defective devices seeded with 48 ground-truth rule instances across all 15 taxonomy rules (CycloneDX 1.6 and SPDX 3.0, real OpenSSL-generated X.509/Matter certificates, real TFLite <code>TFL3</code> and ONNX binaries) and 3 compliant clean-control devices (a Matter 1.4 smart lock, a Zephyr PQC sensor using ML-KEM-768/ML-DSA-65, and a privacy-compliant Edge-AI home hub) to measure false positives directly.</p>
+
+  <p>We compare IoTBOMGuard against four baselines constructed over the identical extracted evidence: <strong>SBOM-Only</strong> (analogous to JBomAudit/Syft/Trivy), <strong>CBOM-Only</strong> (crypto-only scanners), <strong>AI-BOM-Only</strong> (model-card validators), and <strong>Siloed Union</strong> (running all three single-domain tools independently without cross-BOM invariants). Table 2 reports exact results measured on macOS ARM64 (Python 3.15, OpenSSL 3.x).</p>
+
+  <div class="span-all">
+    <div class="caption"><strong>Table 2:</strong> Quantitative comparison against single-domain baselines across 12 IoT devices (48 ground-truth rule instances, 3 clean controls). Unified cross-BOM invariants add +20.8 percentage points of recall over the union of all three siloed checkers.</div>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:27%">Verification Method</th>
+          <th class="num" style="width:7%">TP</th>
+          <th class="num" style="width:7%">FP</th>
+          <th class="num" style="width:7%">FN</th>
+          <th class="num" style="width:10%">Precision</th>
+          <th class="num" style="width:10%">Recall</th>
+          <th class="num" style="width:10%">F1</th>
+          <th class="num" style="width:10%">FPR</th>
+          <th class="num" style="width:12%">FNR</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Baseline: SBOM-Only</td><td class="num">13</td><td class="num">0</td><td class="num">35</td><td class="num">1.000</td><td class="num">0.271</td><td class="num">0.426</td><td class="num">0.000</td><td class="num">0.729</td></tr>
+        <tr><td>Baseline: CBOM-Only</td><td class="num">19</td><td class="num">0</td><td class="num">29</td><td class="num">1.000</td><td class="num">0.396</td><td class="num">0.567</td><td class="num">0.000</td><td class="num">0.604</td></tr>
+        <tr><td>Baseline: AI-BOM-Only</td><td class="num">6</td><td class="num">0</td><td class="num">42</td><td class="num">1.000</td><td class="num">0.125</td><td class="num">0.222</td><td class="num">0.000</td><td class="num">0.875</td></tr>
+        <tr><td>Baseline: Siloed Union (S+C+A)</td><td class="num">38</td><td class="num">0</td><td class="num">10</td><td class="num">1.000</td><td class="num">0.792</td><td class="num">0.884</td><td class="num">0.000</td><td class="num">0.208</td></tr>
+        <tr class="highlight-row"><td>IoTBOMGuard (Unified + X1-X4)</td><td class="num">48</td><td class="num">0</td><td class="num">0</td><td class="num">1.000</td><td class="num">1.000</td><td class="num">1.000</td><td class="num">0.000</td><td class="num">0.000</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p><strong>Key Quantitative Findings.</strong> Single-domain tools miss 60.4% to 87.5% of supply-chain defects across heterogeneous IoT firmware. Even combining all three siloed tools leaves a 20.8% false-negative rate (10 missed cross-BOM defects: 2 <code>X1</code> AI-runtime orphans, 3 <code>X2</code> crypto-library orphans, 3 <code>X3</code> privacy-sensitive Edge-AI + weak-crypto pairs, and 2 <code>X4</code> NTIA schema gaps). IoTBOMGuard detects all 48 rule instances (66 individual findings: 62 automated, 4 hybrid manual) with 0 false positives across the 3 clean controls in <strong>33.36 ms total (2.78 ms/device)</strong>.</p>
+
+  <h3>5.2 Qualitative Case Studies</h3>
+  <p class="noindent"><strong>Case Study 1: Smart Doorbell Shadow Biometric AI (<code>02_esp32_doorbell_camera</code>).</strong> The vendor's CycloneDX SBOM declares <code>esp-idf 5.2.1</code> and <code>mbedtls 3.5.0</code> plus AES-128-GCM, omitting AI entirely. IoTBOMGuard extracts <code>person_face_detect_int8.tflite</code> (<code>TFL3</code> magic) and <code>tflite-micro 1.0.2</code> from firmware alongside <code>telemetry_endpoint = http://...</code> in <code>cloud.conf</code>. Cross-domain rules immediately correlate the shadow face-detection model with the missing SBOM runtime (<code>X1</code>) and cleartext upload endpoint (<code>X3</code>), while flagging vulnerable <code>mbedtls 3.5.0</code> (CVE-2024-28960, <code>S4</code>).</p>
+
+  <p><strong>Case Study 2: Matter Thermostat DAC &amp; Crypto Orphan (<code>07_matter_thermostat_bad_dac</code>).</strong> The thermostat declares <code>connectedhomeip 1.3.0</code> in SBOM and <code>AES-128-CCM</code> / <code>ECDSA-P256</code> in CBOM, omitting <code>mbedtls 3.6.0</code> from SBOM and shipping an RSA-1024 Matter DAC certificate. IoTBOMGuard flags the Matter 1.4 DAC curve/key violation (<code>C3</code>), deprecated RSA-1024 (<code>C2</code>), missing <code>mbedtls</code> (<code>S1</code>), and the broken CBOM-to-SBOM backing link (<code>X2</code>).</p>
+
+  <p><strong>Case Study 3: Clean Edge-AI &amp; PQC Controls (<code>08</code>, <code>09</code>, <code>10</code>).</strong> On the retail ONNX camera (<code>08_edge_ai_camera_onnx</code>), IoTBOMGuard catches an <code>INT8</code>-vs-<code>FP32</code> quantization lie (<code>A2</code>) and missing privacy disclosure (<code>A3</code>), yet correctly suppresses <code>X3</code> because the device enforces TLS 1.3 + AES-256-GCM. On the Zephyr PQC sensor (<code>09</code>) and compliant home hub (<code>10</code>), zero false positives fire.</p>
+
+  <h3>5.3 Live Evaluation on Upstream IoT Repositories</h3>
+  <p class="noindent">To test extractor fidelity outside synthetic fixtures, we ran Stage 2 directly on files fetched from two active upstream repositories (Table 3):</p>
+  <ul>
+    <li><strong><code>project-chip/connectedhomeip</code></strong> (<code>credentials/development/attestation</code>, 6 files): Extracted both DER and PEM Matter Development PAA certificates (<code>prime256v1</code>, <code>ecdsa-with-SHA256</code>, Matter flag verified), automatically identified NIST FIPS 204 <strong><code>ML-DSA-44</code></strong> post-quantum attestation keys (both <code>.der</code> and <code>.pem</code>), and flagged both embedded development private keys as <code>C3</code> leaks if shipped in production firmware.</li>
+    <li><strong><code>tensorflow/tflite-micro</code></strong> (<code>tensorflow/lite/micro/models</code>, 5 files): Extracted all four real <code>.tflite</code> models with exact SHA-256 digests, distinguishing <code>INT8</code> quantized artifacts (<code>keyword_scrambled_8bit.tflite</code>, <code>person_detect_vela.tflite</code>) from <code>FP32</code> baselines and flagging all four as privacy-sensitive audio/vision modalities.</li>
+  </ul>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:27%">Upstream Artifact</th>
+        <th style="width:24%">Extracted Evidence</th>
+        <th style="width:49%">Verification Insight</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><code>connectedhomeip</code> PAA certs (DER/PEM)</td><td>ECDSA-P256, <code>prime256v1</code>, Matter PAA</td><td>Validates Matter curve conformance &amp; SHA-256 signature.</td></tr>
+      <tr><td><code>connectedhomeip</code> ML-DSA-44 keys</td><td>NIST FIPS 204 <code>ML-DSA-44</code> + PEM key leak</td><td>Confirms active PQC adoption in Matter SDK; guards dev-key leakage.</td></tr>
+      <tr><td><code>tflite-micro</code> <code>keyword_scrambled_8bit</code></td><td>TFL3, 29.6 KB, <code>INT8</code>, keyword modality</td><td>Exact SHA-256 &amp; quantization grounded directly from binary.</td></tr>
+      <tr><td><code>tflite-micro</code> <code>person_detect_vela</code></td><td>TFL3, 269.7 KB, <code>INT8</code>, person vision</td><td>Triggers privacy-crypto check (<code>X3</code>) if paired with weak TLS.</td></tr>
+    </tbody>
+  </table>
+  <div class="caption"><strong>Table 3:</strong> Live extraction results on unmodified upstream files from <code>project-chip/connectedhomeip</code> and <code>tensorflow/tflite-micro</code>.</div>
+
+  <h3>5.4 Adversarial Stress Testing and Error Analysis</h3>
+  <p class="noindent">Static supply-chain analysis has real evasion boundaries. We constructed four adversarial evasion tests (<code>adversarial_eval.py</code>) to measure where IoTBOMGuard succeeds and where it fails (Table 4). IoTBOMGuard catches renamed C-array <code>TFL3</code> payloads (<code>adv3</code>) and private keys hidden inside <code>.cfg</code> files (<code>adv4</code>), achieving 2/4 (50.0%) adversarial recall. However, it misses a fully stripped ELF binary with all library version strings removed (<code>adv1</code>) and an XOR-encrypted TFLite blob (<code>adv2</code>). These two misses directly identify the next SafeIoT integration milestones: pairing static extraction with binary function-CFG similarity matching (for stripped firmware) and QEMU/hardware-in-the-loop runtime memory dumping (for encrypted on-device weights).</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:24%">Adversarial Case</th>
+        <th style="width:12%">Result</th>
+        <th style="width:64%">Root Cause &amp; Mitigation Path</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><code>adv1_stripped_elf</code></td><td>MISS</td><td>Version strings stripped; needs CFG binary similarity matching.</td></tr>
+      <tr><td><code>adv2_obfuscated_tflite</code></td><td>MISS</td><td>XOR mask hides <code>TFL3</code> header; needs dynamic inference-time capture.</td></tr>
+      <tr><td><code>adv3_c_array_tfl3</code></td><td>PASS</td><td>Caught via raw hex signature <code>0x54,0x46,0x4c,0x33</code> despite rename.</td></tr>
+      <tr><td><code>adv4_privkey_in_cfg</code></td><td>PASS</td><td>Caught via content-based PEM scanner independent of extension.</td></tr>
+    </tbody>
+  </table>
+  <div class="caption"><strong>Table 4:</strong> Adversarial static-boundary stress evaluation (2/4 = 50.0% recall), explicitly isolating static analysis limits.</div>
+
+  <h2>6. Impact and SafeIoT Pipeline Integration</h2>
+  <p class="noindent">IoTBOMGuard directly serves three stakeholder groups in the IoT ecosystem:</p>
+  <ul>
+    <li><strong>Manufacturers and OEMs:</strong> Running <code>./pipeline_harness/iot-bom-guard/run.sh</code> as a pre-release CI gate catches SBOM drift, accidental dev-key bundling, Matter DAC curve errors, and undocumented TinyML models before firmware signing.</li>
+    <li><strong>Regulators and Certification Labs:</strong> Unified SARIF 2.1.0 and mandate-tagged JSON evidence streamline audits under EU CRA Annex I, FDA Section 524B, OMB M-23-02 PQC inventories, and EU AI Act Annex IV.</li>
+    <li><strong>SafeIoT Continuous Pipeline:</strong> Because IoTBOMGuard adheres strictly to the four-stage <code>safeiot-supply-chain-pipeline</code> layout with zero external Python dependencies and sub-4 ms/device runtime, it scales to continuous nightly sweeps across thousands of router, camera, Matter, medical, and industrial firmware images.</li>
+  </ul>
+
+  <h2>7. Related Work and Limitations</h2>
+  <p class="noindent"><strong>Related Work.</strong> Prior work such as JBomAudit [1] demonstrated pervasive SBOM inaccuracies in Java artifacts (missing and phantom dependencies). Commercial and open-source generators (Syft, Trivy, CycloneDX CLI) focus primarily on package-manager SBOM generation rather than cross-verifying embedded firmware claims. IBM Research introduced CycloneDX CBOM [2] to inventory cryptographic assets for post-quantum migration [3], while CycloneDX ML-BOM and SPDX 3.0 AI Profile [4] standardize model cards. IoTBOMGuard bridges these three specifications into a single evidence-grounded verification engine with explicit cross-domain invariants.</p>
+
+  <p><strong>Limitations.</strong> First, our offline CVE table covers 10 high-impact IoT C/C++ stacks for deterministic air-gapped CI; production deployments should periodically sync against OSV/NVD feeds. Second, as shown in Section 5.4, stripped binaries and encrypted weight containers require binary similarity and dynamic instrumentation stages. Third, static verification cannot inspect hardware secure elements or legal dataset licenses; IoTBOMGuard surfaces these explicitly under <code>unverifiable_notes</code> so auditors never mistake silence for compliance.</p>
+
+  <h2>8. Conclusion</h2>
+  <p class="noindent">Verifying IoT supply chains requires checking software, cryptography, and embedded AI together against grounded device evidence. IoTBOMGuard unifies CycloneDX 1.6 and SPDX 3.0 verification across 15 formal rules and four cross-BOM consistency invariants, achieving +20.8 percentage points higher recall than siloed checkers at 2.78 ms/device while validating cleanly on real Matter SDK and TFLite-Micro upstream artifacts. All code, benchmarks, tests, and SARIF outputs are open-sourced under the MIT license for immediate integration into the NSF SafeIoT Supply-Chain Pipeline.</p>
+
+  <h2>References</h2>
+  <div class="refs">
+    <p>[1] JBomAudit: Assessing the Landscape, Compliance, and Security Implications of Java SBOMs. <em>NDSS Symposium</em>, 2025. Reference tool in <code>systemsecurity-uiuc/safeiot-supply-chain-pipeline</code>.</p>
+    <p>[2] OWASP CycloneDX Working Group. <em>CycloneDX v1.6 Specification: SBOM, CBOM, and ML-BOM Profiles</em>. 2024.</p>
+    <p>[3] National Institute of Standards and Technology (NIST). <em>NIST IR 8547 (Initial Public Draft): Transition to Post-Quantum Cryptography Standards</em>, and <em>NIST SP 800-131A Rev. 2</em>. 2024.</p>
+    <p>[4] Linux Foundation SPDX Workgroup. <em>SPDX Specification v3.0.1 (ISO/IEC 5962) and AI Profile</em>. 2024.</p>
+    <p>[5] NTIA. <em>The Minimum Elements for a Software Bill of Materials (SBOM)</em>. US Department of Commerce, 2021; Executive Order 14028, 2021.</p>
+    <p>[6] European Parliament and Council. <em>Cyber Resilience Act (Regulation (EU) 2024/2847)</em> and <em>Artificial Intelligence Act (Regulation (EU) 2024/1689, Annex IV)</em>. 2024.</p>
+    <p>[7] Office of Management and Budget (OMB). <em>M-23-02: Migrating to Post-Quantum Cryptography</em>. 2022.</p>
+    <p>[8] Connectivity Standards Alliance (CSA). <em>Matter Specification v1.4 &amp; connectedhomeip SDK</em>. 2024-2026.</p>
+  </div>
+
+  <h2>Appendix A: Reproducibility &amp; Per-Device Corpus Summary</h2>
+  <p class="noindent">Run <code>./pipeline_harness/iot-bom-guard/run.sh</code> followed by <code>python3 3_security_analysis/iot-bom-guard/adversarial_eval.py</code> and <code>python3 -m unittest discover -s tests -v</code> from the repository root (Python 3.9+, <code>openssl</code>, zero pip installs). All 6 unit/integration tests and all 12 benchmark devices reproduce identically in under 0.1 s.</p>
+
+  <div class="span-all">
+    <div class="caption"><strong>Table 5:</strong> Complete 12-device SafeIoT Track 2 benchmark corpus showing BOM format, ground-truth rule labels, and verified findings count.</div>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:27%">Device Artifact ID</th>
+          <th style="width:11%">BOM Format</th>
+          <th style="width:11%">Category</th>
+          <th style="width:39%">Ground-Truth Triggered Rules</th>
+          <th class="num" style="width:12%">Findings</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><code>01_matter_smart_lock_clean</code></td><td>CDX 1.6</td><td>Clean Control</td><td>None (compliant Matter 1.4 DAC + PQC plan)</td><td class="num">0</td></tr>
+        <tr><td><code>02_esp32_doorbell_camera</code></td><td>CDX 1.6</td><td>Smart Home AI</td><td><code>S1, S4, C2, A1, X1, X3</code></td><td class="num">6</td></tr>
+        <tr><td><code>03_medical_ecg_wearable</code></td><td>CDX 1.6</td><td>Medical IoT</td><td><code>C2, C3, A2, A3, X3</code></td><td class="num">5</td></tr>
+        <tr><td><code>04_home_router_openwrt</code></td><td>CDX 1.6</td><td>Networking</td><td><code>S2, S3, S4, C1, C2, C3</code></td><td class="num">13</td></tr>
+        <tr><td><code>05_smart_speaker_kws</code></td><td>CDX 1.6</td><td>Voice Edge-AI</td><td><code>S4, C2, A1, X1, X3, X4</code></td><td class="num">6</td></tr>
+        <tr><td><code>06_industrial_plc_gateway</code></td><td>SPDX 3.0</td><td>Industrial IIoT</td><td><code>S4, C1, C2, C3, C4</code></td><td class="num">8</td></tr>
+        <tr><td><code>07_matter_thermostat_bad_dac</code></td><td>CDX 1.6</td><td>Matter HVAC</td><td><code>S1, C1, C2, C3, X2</code></td><td class="num">5</td></tr>
+        <tr><td><code>08_edge_ai_camera_onnx</code></td><td>CDX 1.6</td><td>Vision Edge-AI</td><td><code>S4, A2, A3</code> (TLS 1.3 prevents <code>X3</code>)</td><td class="num">3</td></tr>
+        <tr><td><code>09_zephyr_pqc_sensor_clean</code></td><td>CDX 1.6</td><td>Clean PQC</td><td>None (ML-KEM-768 + ML-DSA-65 + TLS 1.3)</td><td class="num">0</td></tr>
+        <tr><td><code>10_smart_hub_voice_llm_clean</code></td><td>CDX 1.6</td><td>Clean AI Hub</td><td>None (exact SHA-256 + EU AI Act gov + TLS 1.3)</td><td class="num">0</td></tr>
+        <tr><td><code>11_ip_camera_legacy_ssl</code></td><td>CDX 1.6</td><td>Legacy Camera</td><td><code>S1, S4, C1, C2, X2, X4</code></td><td class="num">12</td></tr>
+        <tr><td><code>12_smart_meter_shadow_crypto</code></td><td>CDX 1.6</td><td>Smart Grid</td><td><code>S1, S3, C1, C2, C4, X2</code></td><td class="num">8</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>
+</body>
+</html>

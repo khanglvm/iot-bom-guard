@@ -1,0 +1,49 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-01T00:00:00Z",
+    "supplier": {
+      "name": "ThermoSmart"
+    }
+  },
+  "components": [
+    {
+      "type": "library",
+      "bom-ref": "pkg:generic/connectedhomeip@1.3.0",
+      "name": "connectedhomeip",
+      "version": "1.3.0",
+      "purl": "pkg:generic/connectedhomeip@1.3.0",
+      "supplier": {
+        "name": "Upstream"
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "AES-128-CCM",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {}
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "ECDSA-P256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "nistQuantumSecurityLevel": 0
+        },
+        "pqcMigrationPlan": "NIST-FIPS-204-2029"
+      }
+    }
+  ],
+  "serialNumber": "urn:uuid:00000000-0000-4000-8000-000000000007",
+  "dependencies": [
+    {
+      "ref": "pkg:generic/connectedhomeip@1.3.0",
+      "dependsOn": []
+    }
+  ]
+}

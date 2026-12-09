@@ -1,0 +1,2048 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "IoTBOMGuard",
+          "version": "1.0.0",
+          "informationUri": "https://github.com/khanglvm/iot-bom-guard",
+          "rules": [
+            {
+              "id": "S1_MISSING_COMPONENT",
+              "name": "S1_MISSING_COMPONENT",
+              "shortDescription": {
+                "text": "Missing software component in SBOM"
+              },
+              "fullDescription": {
+                "text": "A software package, static library, or runtime extracted from firmware/source/build evidence is absent from the declared SBOM."
+              },
+              "properties": {
+                "domain": "SBOM",
+                "severity": "HIGH",
+                "automation": "AUTOMATED",
+                "mandates": [
+                  "NTIA-MinElem",
+                  "EO-14028",
+                  "EU-CRA-AnnexI",
+                  "FDA-524B"
+                ]
+              }
+            },
+            {
+              "id": "S2_VERSION_MISMATCH",
+              "name": "S2_VERSION_MISMATCH",
+              "shortDescription": {
+                "text": "Incorrect software component version"
+              },
+              "fullDescription": {
+                "text": "The declared SBOM version diverges from version strings, headers, or lockfiles extracted from the IoT artifact."
+              },
+              "properties": {
+                "domain": "SBOM",
+                "severity": "HIGH",
+                "automation": "AUTOMATED",
+                "mandates": [
+                  "NTIA-MinElem",
+                  "EU-CRA-AnnexI",
+                  "NIST-SSDF"
+                ]
+              }
+            },
+            {
+              "id": "S3_PHANTOM_COMPONENT",
+              "name": "S3_PHANTOM_COMPONENT",
+              "shortDescription": {
+                "text": "Phantom or unsubstantiated SBOM entry"
+              },
+              "fullDescription": {
+                "text": "A component declared in the SBOM has zero supporting binary, header, manifest, or build evidence in the artifact."
+              },
+              "properties": {
+                "domain": "SBOM",
+                "severity": "MEDIUM",
+                "automation": "HYBRID_MANUAL",
+                "mandates": [
+                  "NTIA-MinElem",
+                  "OMB-M-22-18"
+                ]
+              }
+            },
+            {
+              "id": "S4_VULNERABLE_COMPONENT",
+              "name": "S4_VULNERABLE_COMPONENT",
+              "shortDescription": {
+                "text": "Known vulnerable IoT dependency (CVE)"
+              },
+              "fullDescription": {
+                "text": "An extracted or declared component version matches a known high/critical vulnerability affecting IoT devices."
+              },
+              "properties": {
+                "domain": "SBOM",
+                "severity": "CRITICAL",
+                "automation": "AUTOMATED",
+                "mandates": [
+                  "EU-CRA-AnnexI",
+                  "FDA-524B",
+                  "NIST-SSDF"
+                ]
+              }
+            },
+            {
+              "id": "C1_SHADOW_CRYPTO",
+              "name": "C1_SHADOW_CRYPTO",
+              "shortDescription": {
+                "text": "Undeclared cryptographic primitive or asset (Shadow Crypto)"
+              },
+              "fullDescription": {
+                "text": "A cryptographic algorithm, TLS protocol, or X.509 certificate present in the device artifact is omitted from the declared CBOM."
+              },
+              "properties": {
+                "domain": "CBOM",
+                "severity": "HIGH",
+                "automation": "AUTOMATED",
+                "mandates": [
+                  "OMB-M-23-02",
+                  "NSM-10",
+                  "NIST-IR-8547",
+                  "CycloneDX-1.6-CBOM"
+                ]
+              }
+            },
+            {
+              "id": "C2_DEPRECATED_CRYPTO",
+              "name": "C2_DEPRECATED_CRYPTO",
+              "shortDescription": {
+                "text": "Deprecated or weak cryptographic primitive/protocol"
+              },
+              "fullDescription": {
+                "text": "Artifact or CBOM uses deprecated/broken primitives (MD5, SHA-1 signing, RC4, 3DES, DES, AES-ECB, RSA<2048, TLS<1.2, static IV)."
+              },
+              "properties": {
+                "domain": "CBOM",
+                "severity": "CRITICAL",
+                "automation": "AUTOMATED",
+                "mandates": [
+                  "NIST-SP-800-131A",
+                  "EU-CRA-AnnexI",
+                  "Matter-1.4-Sec"
+                ]
+              }
+            },
+            {
+              "id": "C3_CERT_OR_KEY_DEFECT",
+              "name": "C3_CERT_OR_KEY_DEFECT",
+              "shortDescription": {
+                "text": "Hardcoded private key or non-compliant X.509/Matter certificate"
+              },
+              "fullDescription": {
+                "text": "Device firmware/config embeds a hardcoded private key, expired/weak certificate, or Matter DAC violating P-256/key-size rules."
+              },
+              "properties": {
+                "domain": "CBOM",
+                "severity": "CRITICAL",
+                "automation": "AUTOMATED",
+                "mandates": [
+                  "Matter-1.4-DAC",
+                  "EU-CRA-AnnexI",
+                  "FDA-524B"
+                ]
+              }
+            },
+            {
+              "id": "C4_PQC_UNREADINESS",
+              "name": "C4_PQC_UNREADINESS",
+              "shortDescription": {
+                "text": "Missing post-quantum migration readiness metadata"
+              },
+              "fullDescription": {
+                "text": "Long-lived IoT public-key crypto (RSA/ECDSA/ECDH) lacks quantum-security level or FIPS 203/204/205 migration metadata in CBOM."
+              },
+              "properties": {
+                "domain": "CBOM",
+                "severity": "MEDIUM",
+                "automation": "AUTOMATED",
+                "mandates": [
+                  "OMB-M-23-02",
+                  "NSM-10",
+                  "NIST-IR-8547"
+                ]
+              }
+            },
+            {
+              "id": "A1_SHADOW_AI_MODEL",
+              "name": "A1_SHADOW_AI_MODEL",
+              "shortDescription": {
+                "text": "Undocumented on-device AI/ML model (Shadow AI)"
+              },
+              "fullDescription": {
+                "text": "An embedded model artifact (.tflite, .onnx, .gguf, .safetensors, or C weight array) exists in firmware without an AI-BOM entry."
+              },
+              "properties": {
+                "domain": "AI-BOM",
+                "severity": "HIGH",
+                "automation": "AUTOMATED",
+                "mandates": [
+                  "EU-AI-Act-AnnexIV",
+                  "CycloneDX-1.6-MLBOM",
+                  "SPDX-3.0-AI"
+                ]
+              }
+            },
+            {
+              "id": "A2_MODEL_INTEGRITY_MISMATCH",
+              "name": "A2_MODEL_INTEGRITY_MISMATCH",
+              "shortDescription": {
+                "text": "AI model hash, format, or quantization discrepancy"
+              },
+              "fullDescription": {
+                "text": "Declared AI-BOM SHA-256 digest, model format, or quantization/architecture metadata conflicts with the extracted model binary."
+              },
+              "properties": {
+                "domain": "AI-BOM",
+                "severity": "HIGH",
+                "automation": "AUTOMATED",
+                "mandates": [
+                  "EU-AI-Act-AnnexIV",
+                  "CycloneDX-1.6-MLBOM"
+                ]
+              }
+            },
+            {
+              "id": "A3_MISSING_AI_GOVERNANCE",
+              "name": "A3_MISSING_AI_GOVERNANCE",
+              "shortDescription": {
+                "text": "Incomplete AI-BOM provenance, dataset, or privacy disclosure"
+              },
+              "fullDescription": {
+                "text": "Declared on-device AI model lacks required training dataset provenance, intended use, or biometric/sensor privacy metadata."
+              },
+              "properties": {
+                "domain": "AI-BOM",
+                "severity": "MEDIUM",
+                "automation": "HYBRID_MANUAL",
+                "mandates": [
+                  "EU-AI-Act-AnnexIV",
+                  "SPDX-3.0-AI"
+                ]
+              }
+            },
+            {
+              "id": "X1_AI_RUNTIME_ORPHAN",
+              "name": "X1_AI_RUNTIME_ORPHAN",
+              "shortDescription": {
+                "text": "Cross-BOM mismatch: AI model without declared inference runtime in SBOM"
+              },
+              "fullDescription": {
+                "text": "An embedded AI model (AI-BOM/firmware) requires an inference runtime (e.g., tflite-micro, onnxruntime, cmsis-nn) missing from SBOM."
+              },
+              "properties": {
+                "domain": "CROSS-BOM",
+                "severity": "HIGH",
+                "automation": "AUTOMATED",
+                "mandates": [
+                  "EU-CRA-AnnexI",
+                  "EU-AI-Act-AnnexIV",
+                  "SafeIoT-CrossBOM"
+                ]
+              }
+            },
+            {
+              "id": "X2_CRYPTO_LIB_ORPHAN",
+              "name": "X2_CRYPTO_LIB_ORPHAN",
+              "shortDescription": {
+                "text": "Cross-BOM mismatch: CBOM primitive without backing crypto library in SBOM"
+              },
+              "fullDescription": {
+                "text": "A declared CBOM algorithm/protocol has no verified backing cryptographic library (mbedtls, openssl, wolfssl, tinycrypt) in SBOM."
+              },
+              "properties": {
+                "domain": "CROSS-BOM",
+                "severity": "HIGH",
+                "automation": "AUTOMATED",
+                "mandates": [
+                  "OMB-M-23-02",
+                  "EU-CRA-AnnexI",
+                  "SafeIoT-CrossBOM"
+                ]
+              }
+            },
+            {
+              "id": "X3_SENSITIVE_AI_WEAK_CRYPTO",
+              "name": "X3_SENSITIVE_AI_WEAK_CRYPTO",
+              "shortDescription": {
+                "text": "Cross-BOM risk: Privacy-sensitive Edge-AI paired with weak/absent encryption"
+              },
+              "fullDescription": {
+                "text": "An on-device vision/voice/biometric/medical AI model operates alongside deprecated/cleartext transport or missing at-rest encryption."
+              },
+              "properties": {
+                "domain": "CROSS-BOM",
+                "severity": "CRITICAL",
+                "automation": "AUTOMATED",
+                "mandates": [
+                  "EU-AI-Act-AnnexIV",
+                  "EU-CRA-AnnexI",
+                  "FDA-524B",
+                  "SafeIoT-CrossBOM"
+                ]
+              }
+            },
+            {
+              "id": "X4_BOM_FORMAT_SCHEMA_GAP",
+              "name": "X4_BOM_FORMAT_SCHEMA_GAP",
+              "shortDescription": {
+                "text": "NTIA/CycloneDX/SPDX minimum-element compliance gap"
+              },
+              "fullDescription": {
+                "text": "Declared BOM omits mandatory structural metadata (supplier, timestamp, serialNumber, PURL/CPE, or dependency graph)."
+              },
+              "properties": {
+                "domain": "CROSS-BOM",
+                "severity": "MEDIUM",
+                "automation": "AUTOMATED",
+                "mandates": [
+                  "NTIA-MinElem",
+                  "CycloneDX-1.6",
+                  "SPDX-3.0"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "S1_MISSING_COMPONENT",
+          "level": "error",
+          "message": {
+            "text": "[02_esp32_doorbell_camera] Component 'tflite-micro' (v1.0.2) extracted from device artifact is absent from declared SBOM. (evidence: firmware/app.bin(binary_string))"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "02_esp32_doorbell_camera/tflite-micro"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "artifact_id": "02_esp32_doorbell_camera",
+            "domain": "SBOM",
+            "automation": "AUTOMATED",
+            "mandates": [
+              "NTIA-MinElem",
+              "EO-14028",
+              "EU-CRA-AnnexI",
+              "FDA-524B"
+            ]
+          }
+        },
+        {
+          "ruleId": "S4_VULNERABLE_COMPONENT",
+          "level": "error",
+          "message": {
+            "text": "[02_esp32_doorbell_camera] CVE-2024-28960: mbedTLS heap buffer over-read / timing oracle before 3.5.2 (observed v3.5.0 <= 3.5.1). (evidence: firmware/app.bin)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "02_esp32_doorbell_camera/mbedtls@3.5.0"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "artifact_id": "02_esp32_doorbell_camera",
+            "domain": "SBOM",
+            "automation": "AUTOMATED",
+            "mandates": [
+              "EU-CRA-AnnexI",
+              "FDA-524B",
+              "NIST-SSDF"
+            ]
+          }
+        },
+        {
+          "ruleId": "C2_DEPRECATED_CRYPTO",
+          "level": "error",
+          "message": {
+            "text": "[02_esp32_doorbell_camera] Deprecated or insecure cryptographic primitive/protocol 'HTTP-CLEARTEXT' violates NIST SP 800-131A / EU CRA. (evidence: config/cloud.conf)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "02_esp32_doorbell_camera/HTTP-CLEARTEXT"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "artifact_id": "02_esp32_doorbell_camera",
+            "domain": "CBOM",
+            "automation": "AUTOMATED",
+            "mandates": [
+              "NIST-SP-800-131A",
+              "EU-CRA-AnnexI",
+              "Matter-1.4-Sec"
+            ]
+          }
+        },
+        {
+          "ruleId": "A1_SHADOW_AI_MODEL",
+          "level": "error",
+          "message": {
+            "text": "[02_esp32_doorbell_camera] Embedded tflite model 'person_face_detect_int8' (628 B, quant=INT8) is absent from AI-BOM. (evidence: sha256=395e0a6264106bac...; modality=['face'])"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "02_esp32_doorbell_camera/models/person_face_detect_int8.tflite"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "artifact_id": "02_esp32_doorbell_camera",
+            "domain": "AI-BOM",
+            "automation": "AUTOMATED",
+            "mandates": [
+              "EU-AI-Act-AnnexIV",
+              "CycloneDX-1.6-MLBOM",
+              "SPDX-3.0-AI"
+            ]
+          }
+        },
+        {
+          "ruleId": "X1_AI_RUNTIME_ORPHAN",
+          "level": "error",
+          "message": {
+            "text": "[02_esp32_doorbell_camera] Cross-BOM violation: Device embeds AI model(s) (person_face_detect_int8) but SBOM declares zero ML inference runtimes. (evidence: declared_sbom_pkgs=['esp-idf', 'mbedtls'])"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "02_esp32_doorbell_camera/person_face_detect_int8"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "artifact_id": "02_esp32_doorbell_camera",
+            "domain": "CROSS-BOM",
+            "automation": "AUTOMATED",
+            "mandates": [
+              "EU-CRA-AnnexI",
+              "EU-AI-Act-AnnexIV",
+              "SafeIoT-CrossBOM"
+            ]
+          }
+        },
+        {
+          "ruleId": "X3_SENSITIVE_AI_WEAK_CRYPTO",
+          "level": "error",
+          "message": {
+            "text": "[02_esp32_doorbell_camera] Cross-BOM privacy risk: Sensitive Edge-AI model(s) [person_face_detect_int8(face)] paired with weak/cleartext transport. (evidence: observed_crypto=['AES-128-GCM', 'HTTP-CLEARTEXT', 'SHA-256'])"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "02_esp32_doorbell_camera/person_face_detect_int8(face)"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "artifact_id": "02_esp32_doorbell_camera",
+            "domain": "CROSS-BOM",
+            "automation": "AUTOMATED",
+            "mandates": [
+              "EU-AI-Act-AnnexIV",
+              "EU-CRA-AnnexI",
+              "FDA-524B",
+              "SafeIoT-CrossBOM"
+            ]
+          }
+        },
+        {
+          "ruleId": "C2_DEPRECATED_CRYPTO",
+          "level": "error",
+          "message": {
+            "text": "[03_medical_ecg_wearable] Deprecated or insecure cryptographic primitive/protocol 'AES-128-ECB' violates NIST SP 800-131A / EU CRA. (evidence: firmware/zephyr.elf)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "03_medical_ecg_wearable/AES-128-ECB"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "artifact_id": "03_medical_ecg_wearable",
+            "domain": "CBOM",
+            "automation": "AUTOMATED",
+            "mandates": [
+              "NIST-SP-800-131A",
+              "EU-CRA-AnnexI",
+              "Matter-1.4-Sec"
+            ]
+          }
+        },
+        {
+          "ruleId": "C3_CERT_OR_KEY_DEFECT",
+          "level": "error",
+          "message": {
+            "text": "[03_medical_ecg_wearable] Hardcoded cryptographic secret (hardcoded_key_or_iv) embedded in device artifact. (evidence: HARDCODED_AES_KEY = \"00112233445566778899aabbccddeeff)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "03_medical_ecg_wearable/src/crypto_cfg.h"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "artifact_id": "03_medical_ecg_wearable",
+            "domain": "CBOM",
+            "automation": "AUTOMATED",
+            "mandates": [
+              "Matter-1.4-DAC",
+              "EU-CRA-AnnexI",
+              "FDA-524B"
+            ]
+          }
+        },
+        {
+          "ruleId": "A2_MODEL_INTEGRITY_MISMATCH",
+          "level": "error",
+          "message": {
+            "text": "[03_medical_ecg_wearable] AI-BOM metadata for 'ecg_arrhythmia_int8' conflicts with extracted model binary: SHA-256 mismatch (declared deadbeefdead vs actual f957995fd2a5). (evidence: models/ecg_arrhythmia_int8.tflite)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "03_medical_ecg_wearable/ecg_arrhythmia_int8"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "artifact_id": "03_medical_ecg_wearable",
+            "domain": "AI-BOM",
+            "automation": "AUTOMATED",
+            "mandates": [
+              "EU-AI-Act-AnnexIV",
+              "CycloneDX-1.6-MLBOM"
+            ]
+          }
+        },
+        {
+          "ruleId": "A3_MISSING_AI_GOVERNANCE",
+          "level": "warning",
+          "message": {
+            "text": "[03_medical_ecg_wearable] AI-BOM entry 'ecg_arrhythmia_int8' omits EU AI Act Annex IV governance fields: training dataset provenance, intended use, privacy/ethical risk disclosure. (evidence: declared_aibom)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "03_medical_ecg_wearable/ecg_arrhythmia_int8"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "artifact_id": "03_medical_ecg_wearable",
+            "domain": "AI-BOM",
+            "automation": "HYBRID_MANUAL",
+            "mandates": [
+              "EU-AI-Act-AnnexIV",
+              "SPDX-3.0-AI"
+            ]
+          }
+        },
+        {
+          "ruleId": "X3_SENSITIVE_AI_WEAK_CRYPTO",
+          "level": "error",
+          "message": {
+            "text": "[03_medical_ecg_wearable] Cross-BOM privacy risk: Sensitive Edge-AI model(s) [ecg_arrhythmia_int8(arrhythmia,ecg)] paired with weak/cleartext transport. (evidence: observed_crypto=['AES-128-ECB'])"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "03_medical_ecg_wearable/ecg_arrhythmia_int8(arrhythmia,ecg)"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "artifact_id": "03_medical_ecg_wearable",
+            "domain": "CROSS-BOM",
+            "automation": "AUTOMATED",
+            "mandates": [
+              "EU-AI-Act-AnnexIV",
+              "EU-CRA-AnnexI",
+              "FDA-524B",
+              "SafeIoT-CrossBOM"
+            ]
+          }
+        },
+        {
+          "ruleId": "S2_VERSION_MISMATCH",
+          "level": "error",
+          "message": {
+            "text": "[04_home_router_openwrt] SBOM declares 'busybox' v1.36.1, but device artifact contains v1.35.0. (evidence: bin/rootfs.img(binary_string))"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "04_home_router_openwrt/busybox"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "artifact_id": "04_home_router_openwrt",
+            "domain": "SBOM",
+            "automation": "AUTOMATED",
+            "mandates": [
+              "NTIA-MinElem",
+              "EU-CRA-AnnexI",
+              "NIST-SSDF"
+            ]
+          }
+        },
+        {
+          "ruleId": "S2_VERSION_MISMATCH",
+          "level": "error",
+          "message": {
+            "text": "[04_home_router_openwrt] SBOM declares 'openssl' v3.0.15, but device artifact contains v3.0.10. (evidence: bin/rootfs.img(binary_string))"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "04_home_router_openwrt/openssl"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "artifact_id": "04_home_router_openwrt",
+            "domain": "SBOM",
+            "automation": "AUTOMATED",
+            "mandates": [
+              "NTIA-MinElem",
+              "EU-CRA-AnnexI",
+              "NIST-SSDF"
+            ]
+          }
+        },
+        {
+          "ruleId": "S3_PHANTOM_COMPONENT",
+          "level": "warning",
+          "message": {
+            "text": "[04_home_router_openwrt] SBOM declares 'wolfssl' v5.7.0, but zero supporting evidence was found in the firmware/SDK. (evidence: declared_purl=pkg:generic/wolfssl@5.7.0)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "04_home_router_openwrt/wolfssl"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "artifact_id": "04_home_router_openwrt",
+            "domain": "SBOM",
+            "automation": "HYBRID_MANUAL",
+            "mandates": [
+              "NTIA-MinElem",
+              "OMB-M-22-18"
+            ]
+          }
+        },
+        {
+          "ruleId": "S4_VULNERABLE_COMPONENT",
+          "level": "error",
+          "message": {
+            "text": "[04_home_router_openwrt] CVE-2022-48174: BusyBox ash shell arbitrary code execution via stack overflow (observed v1.35.0 <= 1.36.0). (evidence: bin/rootfs.img)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "04_home_router_openwrt/busybox@1.35.0"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "artifact_id": "04_home_router_openwrt",
+            "domain": "SBOM",
+            "automation": "AUTOMATED",
+            "mandates": [
+              "EU-CRA-AnnexI",
+              "FDA-524B",
+              "NIST-SSDF"
+            ]
+          }
+        },
+        {
+          "ruleId": "S4_VULNERABLE_COMPONENT",
+          "level": "error",
+          "message": {
+            "text": "[04_home_router_openwrt] CVE-2023-48795: Dropbear SSH Terrapin prefix truncation attack before 2024.84 (observed v2022.83 <= 2022.83). (evidence: bin/rootfs.img)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "04_home_router_openwrt/dropbear@2022.83"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "artifact_id": "04_home_router_openwrt",
+            "domain": "SBOM",
+            "automation": "AUTOMATED",
+            "mandates": [
+              "EU-CRA-AnnexI",
+              "FDA-524B",
+              "NIST-SSDF"
+            ]
+          }
+        },
+        {
+          "ruleId": "S4_VULNERABLE_COMPONENT",
+          "level": "error",
+          "message": {
+            "text": "[04_home_router_openwrt] CVE-2024-5535: OpenSSL SSL_select_next_proto buffer over-read (observed v3.0.10 <= 3.0.13). (evidence: bin/rootfs.img)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "04_home_router_openwrt/openssl@3.0.10"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "artifact_id": "04_home_router_openwrt",
+            "domain": "SBOM",
+            "automation": "AUTOMATED",
+            "mandates": [
+              "EU-CRA-AnnexI",
+              "FDA-524B",
+              "NIST-SSDF"
+            ]
+          }
+        },
+        {
+          "ruleId": "C1_SHADOW_CRYPTO",
+          "level": "error",
+          "message": {
+            "text": "[04_home_router_openwrt] Cryptographic primitive/protocol 'RSA-1024' extracted from device is undeclared in CBOM. (evidence: etc/ssl/router.pem)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "04_home_router_openwrt/RSA-1024"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "artifact_id": "04_home_router_openwrt",
+            "domain": "CBOM",
+            "automation": "AUTOMATED",
+            "mandates": [
+              "OMB-M-23-02",
+              "NSM-10",
+              "NIST-IR-8547",
+              "CycloneDX-1.6-CBOM"
+            ]
+          }
+        },
+        {
+          "ruleId": "C1_SHADOW_CRYPTO",
+          "level": "error",
+          "message": {
+            "text": "[04_home_router_openwrt] Cryptographic primitive/protocol 'SHA-1' extracted from device is undeclared in CBOM. (evidence: etc/ssl/router.pem)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "04_home_router_openwrt/SHA-1"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "artifact_id": "04_home_router_openwrt",
+            "domain": "CBOM",
+            "automation": "AUTOMATED",
+            "mandates": [
+              "OMB-M-23-02",
+              "NSM-10",
+              "NIST-IR-8547",
+              "CycloneDX-1.6-CBOM"
+            ]
+          }
+        },
+        {
+          "ruleId": "C1_SHADOW_CRYPTO",
+          "level": "error",
+          "message": {
+            "text": "[04_home_router_openwrt] Cryptographic primitive/protocol 'TLS-1.0' extracted from device is undeclared in CBOM. (evidence: bin/rootfs.img)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "04_home_router_openwrt/TLS-1.0"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "artifact_id": "04_home_router_openwrt",
+            "domain": "CBOM",
+            "automation": "AUTOMATED",
+            "mandates": [
+              "OMB-M-23-02",
+              "NSM-10",
+              "NIST-IR-8547",
+              "CycloneDX-1.6-CBOM"
+            ]
+          }
+        },
+        {
+          "ruleId": "C2_DEPRECATED_CRYPTO",
+          "level": "error",
+          "message": {
+            "text": "[04_home_router_openwrt] Deprecated or insecure cryptographic primitive/protocol 'RSA-1024' violates NIST SP 800-131A / EU CRA. (evidence: etc/ssl/router.pem)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "04_home_router_openwrt/RSA-1024"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "artifact_id": "04_home_router_openwrt",
+            "domain": "CBOM",
+            "automation": "AUTOMATED",
+            "mandates": [
+              "NIST-SP-800-131A",
+              "EU-CRA-AnnexI",
+              "Matter-1.4-Sec"
+            ]
+          }
+        },
+        {
+          "ruleId": "C2_DEPRECATED_CRYPTO",
+          "level": "error",
+          "message": {
+            "text": "[04_home_router_openwrt] Deprecated or insecure cryptographic primitive/protocol 'SHA-1' violates NIST SP 800-131A / EU CRA. (evidence: etc/ssl/router.pem)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "04_home_router_openwrt/SHA-1"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "artifact_id": "04_home_router_openwrt",
+            "domain": "CBOM",
+            "automation": "AUTOMATED",
+            "mandates": [
+              "NIST-SP-800-131A",
+              "EU-CRA-AnnexI",
+              "Matter-1.4-Sec"
+            ]
+          }
+        },
+        {
+          "ruleId": "C2_DEPRECATED_CRYPTO",
+          "level": "error",
+          "message": {
+            "text": "[04_home_router_openwrt] Deprecated or insecure cryptographic primitive/protocol 'TLS-1.0' violates NIST SP 800-131A / EU CRA. (evidence: bin/rootfs.img)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "04_home_router_openwrt/TLS-1.0"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "artifact_id": "04_home_router_openwrt",
+            "domain": "CBOM",
+            "automation": "AUTOMATED",
+            "mandates": [
+              "NIST-SP-800-131A",
+              "EU-CRA-AnnexI",
+              "Matter-1.4-Sec"
+            ]
+          }
+        },
+        {
+          "ruleId": "C3_CERT_OR_KEY_DEFECT",
+          "level": "error",
+          "message": {
+            "text": "[04_home_router_openwrt] Non-compliant X.509 certificate 'etc/ssl/router.pem': weak RSA key (1024 bits < 2048); deprecated signature algorithm (sha1WithRSAEncryption). (evidence: subject=CN=HomeRouter-Admin; key=rsaEncryption(1024b); sig=sha1WithRSAEncryption)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "04_home_router_openwrt/etc/ssl/router.pem"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "artifact_id": "04_home_router_openwrt",
+            "domain": "CBOM",
+            "automation": "AUTOMATED",
+            "mandates": [
+              "Matter-1.4-DAC",
+              "EU-CRA-AnnexI",
+              "FDA-524B"
+            ]
+          }
+        },
+        {
+          "ruleId": "S4_VULNERABLE_COMPONENT",
+          "level": "error",
+          "message": {
+            "text": "[05_smart_speaker_kws] CVE-2021-31572: FreeRTOS kernel integer overflow in stream buffer allocation (observed v10.4.1 <= 10.4.2). (evidence: firmware/speaker.bin)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "05_smart_speaker_kws/freertos@10.4.1"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "artifact_id": "05_smart_speaker_kws",
+            "domain": "SBOM",
+            "automation": "AUTOMATED",
+            "mandates": [
+              "EU-CRA-AnnexI",
+              "FDA-524B",
+              "NIST-SSDF"
+            ]
+          }
+        },
+        {
+          "ruleId": "C2_DEPRECATED_CRYPTO",
+          "level": "error",
+          "message": {
+            "text": "[05_smart_speaker_kws] Deprecated or insecure cryptographic primitive/protocol 'HTTP-CLEARTEXT' violates NIST SP 800-131A / EU CRA. (evidence: config/mqtt.conf)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "05_smart_speaker_kws/HTTP-CLEARTEXT"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "artifact_id": "05_smart_speaker_kws",
+            "domain": "CBOM",
+            "automation": "AUTOMATED",
+            "mandates": [
+              "NIST-SP-800-131A",
+              "EU-CRA-AnnexI",
+              "Matter-1.4-Sec"
+            ]
+          }
+        },
+        {
+          "ruleId": "A1_SHADOW_AI_MODEL",
+          "level": "error",
+          "message": {
+            "text": "[05_smart_speaker_kws] Embedded c_weight_array model 'kws_voice_model_data' (105 B, quant=INT8) is absent from AI-BOM. (evidence: sha256=4a6e905e65395aa0...; modality=['kws', 'voice'])"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "05_smart_speaker_kws/src/kws_voice_model_data.h"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "artifact_id": "05_smart_speaker_kws",
+            "domain": "AI-BOM",
+            "automation": "AUTOMATED",
+            "mandates": [
+              "EU-AI-Act-AnnexIV",
+              "CycloneDX-1.6-MLBOM",
+              "SPDX-3.0-AI"
+            ]
+          }
+        },
+        {
+          "ruleId": "X1_AI_RUNTIME_ORPHAN",
+          "level": "error",
+          "message": {
+            "text": "[05_smart_speaker_kws] Cross-BOM violation: Device embeds AI model(s) (kws_voice_model_data) but SBOM declares zero ML inference runtimes. (evidence: declared_sbom_pkgs=['freertos', 'mbedtls', 'paho-mqtt'])"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "05_smart_speaker_kws/kws_voice_model_data"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "artifact_id": "05_smart_speaker_kws",
+            "domain": "CROSS-BOM",
+            "automation": "AUTOMATED",
+            "mandates": [
+              "EU-CRA-AnnexI",
+              "EU-AI-Act-AnnexIV",
+              "SafeIoT-CrossBOM"
+            ]
+          }
+        },
+        {
+          "ruleId": "X3_SENSITIVE_AI_WEAK_CRYPTO",
+          "level": "error",
+          "message": {
+            "text": "[05_smart_speaker_kws] Cross-BOM privacy risk: Sensitive Edge-AI model(s) [kws_voice_model_data(kws,voice)] paired with weak/cleartext transport. (evidence: observed_crypto=['HTTP-CLEARTEXT'])"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "05_smart_speaker_kws/kws_voice_model_data(kws,voice)"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "artifact_id": "05_smart_speaker_kws",
+            "domain": "CROSS-BOM",
+            "automation": "AUTOMATED",
+            "mandates": [
+              "EU-AI-Act-AnnexIV",
+              "EU-CRA-AnnexI",
+              "FDA-524B",
+              "SafeIoT-CrossBOM"
+            ]
+          }
+        },
+        {
+          "ruleId": "X4_BOM_FORMAT_SCHEMA_GAP",
+          "level": "warning",
+          "message": {
+            "text": "[05_smart_speaker_kws] BOM fails NTIA/CycloneDX/SPDX minimum-element metadata requirements: missing supplier, timestamp, serialNumber/spdxId, dependency_relationships. (evidence: bom.json)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "05_smart_speaker_kws/CycloneDX"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "artifact_id": "05_smart_speaker_kws",
+            "domain": "CROSS-BOM",
+            "automation": "AUTOMATED",
+            "mandates": [
+              "NTIA-MinElem",
+              "CycloneDX-1.6",
+              "SPDX-3.0"
+            ]
+          }
+        },
+        {
+          "ruleId": "S4_VULNERABLE_COMPONENT",
+          "level": "error",
+          "message": {
+            "text": "[06_industrial_plc_gateway] CVE-2020-22283: lwIP ICMPv6 packet buffer overflow (observed v2.1.2 <= 2.1.2). (evidence: firmware/plc.elf)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "06_industrial_plc_gateway/lwip@2.1.2"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "artifact_id": "06_industrial_plc_gateway",
+            "domain": "SBOM",
+            "automation": "AUTOMATED",
+            "mandates": [
+              "EU-CRA-AnnexI",
+              "FDA-524B",
+              "NIST-SSDF"
+            ]
+          }
+        },
+        {
+          "ruleId": "S4_VULNERABLE_COMPONENT",
+          "level": "error",
+          "message": {
+            "text": "[06_industrial_plc_gateway] CVE-2023-28366: Eclipse Mosquitto memory leak DoS via QoS 2 PUBLISH (observed v2.0.14 <= 2.0.15). (evidence: firmware/plc.elf)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "06_industrial_plc_gateway/mosquitto@2.0.14"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "artifact_id": "06_industrial_plc_gateway",
+            "domain": "SBOM",
+            "automation": "AUTOMATED",
+            "mandates": [
+              "EU-CRA-AnnexI",
+              "FDA-524B",
+              "NIST-SSDF"
+            ]
+          }
+        },
+        {
+          "ruleId": "C1_SHADOW_CRYPTO",
+          "level": "error",
+          "message": {
+            "text": "[06_industrial_plc_gateway] Cryptographic primitive/protocol 'MD5' extracted from device is undeclared in CBOM. (evidence: firmware/plc.elf)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "06_industrial_plc_gateway/MD5"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "artifact_id": "06_industrial_plc_gateway",
+            "domain": "CBOM",
+            "automation": "AUTOMATED",
+            "mandates": [
+              "OMB-M-23-02",
+              "NSM-10",
+              "NIST-IR-8547",
+              "CycloneDX-1.6-CBOM"
+            ]
+          }
+        },
+        {
+          "ruleId": "C1_SHADOW_CRYPTO",
+          "level": "error",
+          "message": {
+            "text": "[06_industrial_plc_gateway] Cryptographic primitive/protocol 'RC4' extracted from device is undeclared in CBOM. (evidence: firmware/plc.elf)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "06_industrial_plc_gateway/RC4"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "artifact_id": "06_industrial_plc_gateway",
+            "domain": "CBOM",
+            "automation": "AUTOMATED",
+            "mandates": [
+              "OMB-M-23-02",
+              "NSM-10",
+              "NIST-IR-8547",
+              "CycloneDX-1.6-CBOM"
+            ]
+          }
+        },
+        {
+          "ruleId": "C2_DEPRECATED_CRYPTO",
+          "level": "error",
+          "message": {
+            "text": "[06_industrial_plc_gateway] Deprecated or insecure cryptographic primitive/protocol 'MD5' violates NIST SP 800-131A / EU CRA. (evidence: firmware/plc.elf)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "06_industrial_plc_gateway/MD5"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "artifact_id": "06_industrial_plc_gateway",
+            "domain": "CBOM",
+            "automation": "AUTOMATED",
+            "mandates": [
+              "NIST-SP-800-131A",
+              "EU-CRA-AnnexI",
+              "Matter-1.4-Sec"
+            ]
+          }
+        },
+        {
+          "ruleId": "C2_DEPRECATED_CRYPTO",
+          "level": "error",
+          "message": {
+            "text": "[06_industrial_plc_gateway] Deprecated or insecure cryptographic primitive/protocol 'RC4' violates NIST SP 800-131A / EU CRA. (evidence: firmware/plc.elf)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "06_industrial_plc_gateway/RC4"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "artifact_id": "06_industrial_plc_gateway",
+            "domain": "CBOM",
+            "automation": "AUTOMATED",
+            "mandates": [
+              "NIST-SP-800-131A",
+              "EU-CRA-AnnexI",
+              "Matter-1.4-Sec"
+            ]
+          }
+        },
+        {
+          "ruleId": "C3_CERT_OR_KEY_DEFECT",
+          "level": "error",
+          "message": {
+            "text": "[06_industrial_plc_gateway] Hardcoded cryptographic secret (pem_private_key) embedded in device artifact. (evidence: PEM PRIVATE KEY embedded in artifact)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "06_industrial_plc_gateway/certs/device_priv.pem"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "artifact_id": "06_industrial_plc_gateway",
+            "domain": "CBOM",
+            "automation": "AUTOMATED",
+            "mandates": [
+              "Matter-1.4-DAC",
+              "EU-CRA-AnnexI",
+              "FDA-524B"
+            ]
+          }
+        },
+        {
+          "ruleId": "C4_PQC_UNREADINESS",
+          "level": "warning",
+          "message": {
+            "text": "[06_industrial_plc_gateway] Quantum-vulnerable asymmetric primitive 'RSA-2048' lacks nistQuantumSecurityLevel and pqcMigrationPlan in CBOM. (evidence: declared_cbom)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "06_industrial_plc_gateway/RSA-2048"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "artifact_id": "06_industrial_plc_gateway",
+            "domain": "CBOM",
+            "automation": "AUTOMATED",
+            "mandates": [
+              "OMB-M-23-02",
+              "NSM-10",
+              "NIST-IR-8547"
+            ]
+          }
+        },
+        {
+          "ruleId": "S1_MISSING_COMPONENT",
+          "level": "error",
+          "message": {
+            "text": "[07_matter_thermostat_bad_dac] Component 'mbedtls' (v3.6.0) extracted from device artifact is absent from declared SBOM. (evidence: firmware.bin(binary_string))"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "07_matter_thermostat_bad_dac/mbedtls"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "artifact_id": "07_matter_thermostat_bad_dac",
+            "domain": "SBOM",
+            "automation": "AUTOMATED",
+            "mandates": [
+              "NTIA-MinElem",
+              "EO-14028",
+              "EU-CRA-AnnexI",
+              "FDA-524B"
+            ]
+          }
+        },
+        {
+          "ruleId": "C1_SHADOW_CRYPTO",
+          "level": "error",
+          "message": {
+            "text": "[07_matter_thermostat_bad_dac] Cryptographic primitive/protocol 'RSA-1024' extracted from device is undeclared in CBOM. (evidence: certs/matter_dac.pem)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "07_matter_thermostat_bad_dac/RSA-1024"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "artifact_id": "07_matter_thermostat_bad_dac",
+            "domain": "CBOM",
+            "automation": "AUTOMATED",
+            "mandates": [
+              "OMB-M-23-02",
+              "NSM-10",
+              "NIST-IR-8547",
+              "CycloneDX-1.6-CBOM"
+            ]
+          }
+        },
+        {
+          "ruleId": "C2_DEPRECATED_CRYPTO",
+          "level": "error",
+          "message": {
+            "text": "[07_matter_thermostat_bad_dac] Deprecated or insecure cryptographic primitive/protocol 'RSA-1024' violates NIST SP 800-131A / EU CRA. (evidence: certs/matter_dac.pem)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "07_matter_thermostat_bad_dac/RSA-1024"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "artifact_id": "07_matter_thermostat_bad_dac",
+            "domain": "CBOM",
+            "automation": "AUTOMATED",
+            "mandates": [
+              "NIST-SP-800-131A",
+              "EU-CRA-AnnexI",
+              "Matter-1.4-Sec"
+            ]
+          }
+        },
+        {
+          "ruleId": "C3_CERT_OR_KEY_DEFECT",
+          "level": "error",
+          "message": {
+            "text": "[07_matter_thermostat_bad_dac] Non-compliant X.509 certificate 'certs/matter_dac.pem': weak RSA key (1024 bits < 2048); Matter DAC must use ECDSA P-256, found rsaEncryption. (evidence: subject=CN=Matter DAC Thermostat; key=rsaEncryption(1024b); sig=sha256WithRSAEncryption)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "07_matter_thermostat_bad_dac/certs/matter_dac.pem"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "artifact_id": "07_matter_thermostat_bad_dac",
+            "domain": "CBOM",
+            "automation": "AUTOMATED",
+            "mandates": [
+              "Matter-1.4-DAC",
+              "EU-CRA-AnnexI",
+              "FDA-524B"
+            ]
+          }
+        },
+        {
+          "ruleId": "X2_CRYPTO_LIB_ORPHAN",
+          "level": "error",
+          "message": {
+            "text": "[07_matter_thermostat_bad_dac] Cross-BOM violation: CBOM/device uses cryptographic primitives, but SBOM declares zero cryptographic libraries (e.g., mbedtls/openssl/wolfssl). (evidence: crypto=['AES-128-CCM', 'ECDSA-P256', 'RSA-1024'])"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "07_matter_thermostat_bad_dac/cbom-sbom-link"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "artifact_id": "07_matter_thermostat_bad_dac",
+            "domain": "CROSS-BOM",
+            "automation": "AUTOMATED",
+            "mandates": [
+              "OMB-M-23-02",
+              "EU-CRA-AnnexI",
+              "SafeIoT-CrossBOM"
+            ]
+          }
+        },
+        {
+          "ruleId": "S4_VULNERABLE_COMPONENT",
+          "level": "error",
+          "message": {
+            "text": "[08_edge_ai_camera_onnx] CVE-2023-38545: libcurl SOCKS5 heap-based buffer overflow (observed v8.2.1 <= 8.3.0). (evidence: bin/cam.elf)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "08_edge_ai_camera_onnx/curl@8.2.1"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "artifact_id": "08_edge_ai_camera_onnx",
+            "domain": "SBOM",
+            "automation": "AUTOMATED",
+            "mandates": [
+              "EU-CRA-AnnexI",
+              "FDA-524B",
+              "NIST-SSDF"
+            ]
+          }
+        },
+        {
+          "ruleId": "A2_MODEL_INTEGRITY_MISMATCH",
+          "level": "error",
+          "message": {
+            "text": "[08_edge_ai_camera_onnx] AI-BOM metadata for 'face_reid' conflicts with extracted model binary: quantization mismatch (declared FP32 vs actual INT8). (evidence: models/face_reid.onnx)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "08_edge_ai_camera_onnx/face_reid"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "artifact_id": "08_edge_ai_camera_onnx",
+            "domain": "AI-BOM",
+            "automation": "AUTOMATED",
+            "mandates": [
+              "EU-AI-Act-AnnexIV",
+              "CycloneDX-1.6-MLBOM"
+            ]
+          }
+        },
+        {
+          "ruleId": "A3_MISSING_AI_GOVERNANCE",
+          "level": "warning",
+          "message": {
+            "text": "[08_edge_ai_camera_onnx] AI-BOM entry 'face_reid' omits EU AI Act Annex IV governance fields: privacy/ethical risk disclosure. (evidence: declared_aibom)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "08_edge_ai_camera_onnx/face_reid"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "artifact_id": "08_edge_ai_camera_onnx",
+            "domain": "AI-BOM",
+            "automation": "HYBRID_MANUAL",
+            "mandates": [
+              "EU-AI-Act-AnnexIV",
+              "SPDX-3.0-AI"
+            ]
+          }
+        },
+        {
+          "ruleId": "S1_MISSING_COMPONENT",
+          "level": "error",
+          "message": {
+            "text": "[11_ip_camera_legacy_ssl] Component 'openssl' (v1.1.1t) extracted from device artifact is absent from declared SBOM. (evidence: bin/ipcam.bin(binary_string))"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "11_ip_camera_legacy_ssl/openssl"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "artifact_id": "11_ip_camera_legacy_ssl",
+            "domain": "SBOM",
+            "automation": "AUTOMATED",
+            "mandates": [
+              "NTIA-MinElem",
+              "EO-14028",
+              "EU-CRA-AnnexI",
+              "FDA-524B"
+            ]
+          }
+        },
+        {
+          "ruleId": "S1_MISSING_COMPONENT",
+          "level": "error",
+          "message": {
+            "text": "[11_ip_camera_legacy_ssl] Component 'zlib' (v1.2.11) extracted from device artifact is absent from declared SBOM. (evidence: bin/ipcam.bin(binary_string))"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "11_ip_camera_legacy_ssl/zlib"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "artifact_id": "11_ip_camera_legacy_ssl",
+            "domain": "SBOM",
+            "automation": "AUTOMATED",
+            "mandates": [
+              "NTIA-MinElem",
+              "EO-14028",
+              "EU-CRA-AnnexI",
+              "FDA-524B"
+            ]
+          }
+        },
+        {
+          "ruleId": "S4_VULNERABLE_COMPONENT",
+          "level": "error",
+          "message": {
+            "text": "[11_ip_camera_legacy_ssl] CVE-2024-5535: OpenSSL SSL_select_next_proto buffer over-read (observed v1.1.1t <= 3.0.13). (evidence: bin/ipcam.bin)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "11_ip_camera_legacy_ssl/openssl@1.1.1t"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "artifact_id": "11_ip_camera_legacy_ssl",
+            "domain": "SBOM",
+            "automation": "AUTOMATED",
+            "mandates": [
+              "EU-CRA-AnnexI",
+              "FDA-524B",
+              "NIST-SSDF"
+            ]
+          }
+        },
+        {
+          "ruleId": "S4_VULNERABLE_COMPONENT",
+          "level": "error",
+          "message": {
+            "text": "[11_ip_camera_legacy_ssl] CVE-2022-37434: zlib inflateGetHeader heap buffer overflow (observed v1.2.11 <= 1.2.12). (evidence: bin/ipcam.bin)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "11_ip_camera_legacy_ssl/zlib@1.2.11"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "artifact_id": "11_ip_camera_legacy_ssl",
+            "domain": "SBOM",
+            "automation": "AUTOMATED",
+            "mandates": [
+              "EU-CRA-AnnexI",
+              "FDA-524B",
+              "NIST-SSDF"
+            ]
+          }
+        },
+        {
+          "ruleId": "C1_SHADOW_CRYPTO",
+          "level": "error",
+          "message": {
+            "text": "[11_ip_camera_legacy_ssl] Cryptographic primitive/protocol '3DES' extracted from device is undeclared in CBOM. (evidence: bin/ipcam.bin)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "11_ip_camera_legacy_ssl/3DES"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "artifact_id": "11_ip_camera_legacy_ssl",
+            "domain": "CBOM",
+            "automation": "AUTOMATED",
+            "mandates": [
+              "OMB-M-23-02",
+              "NSM-10",
+              "NIST-IR-8547",
+              "CycloneDX-1.6-CBOM"
+            ]
+          }
+        },
+        {
+          "ruleId": "C1_SHADOW_CRYPTO",
+          "level": "error",
+          "message": {
+            "text": "[11_ip_camera_legacy_ssl] Cryptographic primitive/protocol 'SHA-1' extracted from device is undeclared in CBOM. (evidence: bin/ipcam.bin)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "11_ip_camera_legacy_ssl/SHA-1"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "artifact_id": "11_ip_camera_legacy_ssl",
+            "domain": "CBOM",
+            "automation": "AUTOMATED",
+            "mandates": [
+              "OMB-M-23-02",
+              "NSM-10",
+              "NIST-IR-8547",
+              "CycloneDX-1.6-CBOM"
+            ]
+          }
+        },
+        {
+          "ruleId": "C1_SHADOW_CRYPTO",
+          "level": "error",
+          "message": {
+            "text": "[11_ip_camera_legacy_ssl] Cryptographic primitive/protocol 'TLS-1.1' extracted from device is undeclared in CBOM. (evidence: bin/ipcam.bin)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "11_ip_camera_legacy_ssl/TLS-1.1"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "artifact_id": "11_ip_camera_legacy_ssl",
+            "domain": "CBOM",
+            "automation": "AUTOMATED",
+            "mandates": [
+              "OMB-M-23-02",
+              "NSM-10",
+              "NIST-IR-8547",
+              "CycloneDX-1.6-CBOM"
+            ]
+          }
+        },
+        {
+          "ruleId": "C2_DEPRECATED_CRYPTO",
+          "level": "error",
+          "message": {
+            "text": "[11_ip_camera_legacy_ssl] Deprecated or insecure cryptographic primitive/protocol '3DES' violates NIST SP 800-131A / EU CRA. (evidence: bin/ipcam.bin)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "11_ip_camera_legacy_ssl/3DES"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "artifact_id": "11_ip_camera_legacy_ssl",
+            "domain": "CBOM",
+            "automation": "AUTOMATED",
+            "mandates": [
+              "NIST-SP-800-131A",
+              "EU-CRA-AnnexI",
+              "Matter-1.4-Sec"
+            ]
+          }
+        },
+        {
+          "ruleId": "C2_DEPRECATED_CRYPTO",
+          "level": "error",
+          "message": {
+            "text": "[11_ip_camera_legacy_ssl] Deprecated or insecure cryptographic primitive/protocol 'SHA-1' violates NIST SP 800-131A / EU CRA. (evidence: bin/ipcam.bin)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "11_ip_camera_legacy_ssl/SHA-1"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "artifact_id": "11_ip_camera_legacy_ssl",
+            "domain": "CBOM",
+            "automation": "AUTOMATED",
+            "mandates": [
+              "NIST-SP-800-131A",
+              "EU-CRA-AnnexI",
+              "Matter-1.4-Sec"
+            ]
+          }
+        },
+        {
+          "ruleId": "C2_DEPRECATED_CRYPTO",
+          "level": "error",
+          "message": {
+            "text": "[11_ip_camera_legacy_ssl] Deprecated or insecure cryptographic primitive/protocol 'TLS-1.1' violates NIST SP 800-131A / EU CRA. (evidence: bin/ipcam.bin)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "11_ip_camera_legacy_ssl/TLS-1.1"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "artifact_id": "11_ip_camera_legacy_ssl",
+            "domain": "CBOM",
+            "automation": "AUTOMATED",
+            "mandates": [
+              "NIST-SP-800-131A",
+              "EU-CRA-AnnexI",
+              "Matter-1.4-Sec"
+            ]
+          }
+        },
+        {
+          "ruleId": "X2_CRYPTO_LIB_ORPHAN",
+          "level": "error",
+          "message": {
+            "text": "[11_ip_camera_legacy_ssl] Cross-BOM violation: CBOM/device uses cryptographic primitives, but SBOM declares zero cryptographic libraries (e.g., mbedtls/openssl/wolfssl). (evidence: crypto=['3DES', 'SHA-1', 'TLS-1.1'])"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "11_ip_camera_legacy_ssl/cbom-sbom-link"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "artifact_id": "11_ip_camera_legacy_ssl",
+            "domain": "CROSS-BOM",
+            "automation": "AUTOMATED",
+            "mandates": [
+              "OMB-M-23-02",
+              "EU-CRA-AnnexI",
+              "SafeIoT-CrossBOM"
+            ]
+          }
+        },
+        {
+          "ruleId": "X4_BOM_FORMAT_SCHEMA_GAP",
+          "level": "warning",
+          "message": {
+            "text": "[11_ip_camera_legacy_ssl] BOM fails NTIA/CycloneDX/SPDX minimum-element metadata requirements: missing supplier, serialNumber/spdxId, dependency_relationships. (evidence: bom.json)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "11_ip_camera_legacy_ssl/CycloneDX"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "artifact_id": "11_ip_camera_legacy_ssl",
+            "domain": "CROSS-BOM",
+            "automation": "AUTOMATED",
+            "mandates": [
+              "NTIA-MinElem",
+              "CycloneDX-1.6",
+              "SPDX-3.0"
+            ]
+          }
+        },
+        {
+          "ruleId": "S1_MISSING_COMPONENT",
+          "level": "error",
+          "message": {
+            "text": "[12_smart_meter_shadow_crypto] Component 'mbedtls' (v3.6.1) extracted from device artifact is absent from declared SBOM. (evidence: firmware/meter.bin(binary_string))"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "12_smart_meter_shadow_crypto/mbedtls"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "artifact_id": "12_smart_meter_shadow_crypto",
+            "domain": "SBOM",
+            "automation": "AUTOMATED",
+            "mandates": [
+              "NTIA-MinElem",
+              "EO-14028",
+              "EU-CRA-AnnexI",
+              "FDA-524B"
+            ]
+          }
+        },
+        {
+          "ruleId": "S3_PHANTOM_COMPONENT",
+          "level": "warning",
+          "message": {
+            "text": "[12_smart_meter_shadow_crypto] SBOM declares 'sqlite' v3.45.0, but zero supporting evidence was found in the firmware/SDK. (evidence: declared_purl=pkg:generic/sqlite@3.45.0)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "12_smart_meter_shadow_crypto/sqlite"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "artifact_id": "12_smart_meter_shadow_crypto",
+            "domain": "SBOM",
+            "automation": "HYBRID_MANUAL",
+            "mandates": [
+              "NTIA-MinElem",
+              "OMB-M-22-18"
+            ]
+          }
+        },
+        {
+          "ruleId": "C1_SHADOW_CRYPTO",
+          "level": "error",
+          "message": {
+            "text": "[12_smart_meter_shadow_crypto] Cryptographic primitive/protocol 'DES' extracted from device is undeclared in CBOM. (evidence: firmware/meter.bin)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "12_smart_meter_shadow_crypto/DES"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "artifact_id": "12_smart_meter_shadow_crypto",
+            "domain": "CBOM",
+            "automation": "AUTOMATED",
+            "mandates": [
+              "OMB-M-23-02",
+              "NSM-10",
+              "NIST-IR-8547",
+              "CycloneDX-1.6-CBOM"
+            ]
+          }
+        },
+        {
+          "ruleId": "C1_SHADOW_CRYPTO",
+          "level": "error",
+          "message": {
+            "text": "[12_smart_meter_shadow_crypto] Cryptographic primitive/protocol 'MD5' extracted from device is undeclared in CBOM. (evidence: firmware/meter.bin)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "12_smart_meter_shadow_crypto/MD5"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "artifact_id": "12_smart_meter_shadow_crypto",
+            "domain": "CBOM",
+            "automation": "AUTOMATED",
+            "mandates": [
+              "OMB-M-23-02",
+              "NSM-10",
+              "NIST-IR-8547",
+              "CycloneDX-1.6-CBOM"
+            ]
+          }
+        },
+        {
+          "ruleId": "C2_DEPRECATED_CRYPTO",
+          "level": "error",
+          "message": {
+            "text": "[12_smart_meter_shadow_crypto] Deprecated or insecure cryptographic primitive/protocol 'DES' violates NIST SP 800-131A / EU CRA. (evidence: firmware/meter.bin)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "12_smart_meter_shadow_crypto/DES"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "artifact_id": "12_smart_meter_shadow_crypto",
+            "domain": "CBOM",
+            "automation": "AUTOMATED",
+            "mandates": [
+              "NIST-SP-800-131A",
+              "EU-CRA-AnnexI",
+              "Matter-1.4-Sec"
+            ]
+          }
+        },
+        {
+          "ruleId": "C2_DEPRECATED_CRYPTO",
+          "level": "error",
+          "message": {
+            "text": "[12_smart_meter_shadow_crypto] Deprecated or insecure cryptographic primitive/protocol 'MD5' violates NIST SP 800-131A / EU CRA. (evidence: firmware/meter.bin)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "12_smart_meter_shadow_crypto/MD5"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "artifact_id": "12_smart_meter_shadow_crypto",
+            "domain": "CBOM",
+            "automation": "AUTOMATED",
+            "mandates": [
+              "NIST-SP-800-131A",
+              "EU-CRA-AnnexI",
+              "Matter-1.4-Sec"
+            ]
+          }
+        },
+        {
+          "ruleId": "C4_PQC_UNREADINESS",
+          "level": "warning",
+          "message": {
+            "text": "[12_smart_meter_shadow_crypto] Quantum-vulnerable asymmetric primitive 'ECDSA-P256' lacks nistQuantumSecurityLevel and pqcMigrationPlan in CBOM. (evidence: declared_cbom)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "12_smart_meter_shadow_crypto/ECDSA-P256"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "artifact_id": "12_smart_meter_shadow_crypto",
+            "domain": "CBOM",
+            "automation": "AUTOMATED",
+            "mandates": [
+              "OMB-M-23-02",
+              "NSM-10",
+              "NIST-IR-8547"
+            ]
+          }
+        },
+        {
+          "ruleId": "X2_CRYPTO_LIB_ORPHAN",
+          "level": "error",
+          "message": {
+            "text": "[12_smart_meter_shadow_crypto] Cross-BOM violation: CBOM/device uses cryptographic primitives, but SBOM declares zero cryptographic libraries (e.g., mbedtls/openssl/wolfssl). (evidence: crypto=['DES', 'ECDSA-P256', 'MD5'])"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "12_smart_meter_shadow_crypto/cbom-sbom-link"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "artifact_id": "12_smart_meter_shadow_crypto",
+            "domain": "CROSS-BOM",
+            "automation": "AUTOMATED",
+            "mandates": [
+              "OMB-M-23-02",
+              "EU-CRA-AnnexI",
+              "SafeIoT-CrossBOM"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

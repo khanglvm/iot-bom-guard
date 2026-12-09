@@ -1,0 +1,37 @@
+{
+  "spdxVersion": "SPDX-3.0",
+  "spdxId": "SPDXRef-PLC-GW-06",
+  "creationInfo": {
+    "created": "2026-12-01T00:00:00Z",
+    "creators": [
+      "Organization: GridEdge Industrial"
+    ]
+  },
+  "packages": [
+    {
+      "name": "lwip",
+      "versionInfo": "2.1.2"
+    },
+    {
+      "name": "mosquitto",
+      "versionInfo": "2.0.14"
+    },
+    {
+      "name": "wolfssl",
+      "versionInfo": "5.7.2"
+    }
+  ],
+  "cryptoAssets": [
+    {
+      "algorithm": "RSA-2048"
+    },
+    {
+      "algorithm": "TLS-1.2"
+    }
+  ],
+  "relationships": [
+    {
+      "type": "CONTAINS"
+    }
+  ]
+}

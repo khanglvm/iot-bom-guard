@@ -1,0 +1,60 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-01T00:00:00Z",
+    "supplier": {
+      "name": "BellCam Corp"
+    }
+  },
+  "components": [
+    {
+      "type": "library",
+      "bom-ref": "pkg:generic/esp-idf@5.2.1",
+      "name": "esp-idf",
+      "version": "5.2.1",
+      "purl": "pkg:generic/esp-idf@5.2.1",
+      "supplier": {
+        "name": "Upstream"
+      }
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:generic/mbedtls@3.5.0",
+      "name": "mbedtls",
+      "version": "3.5.0",
+      "purl": "pkg:generic/mbedtls@3.5.0",
+      "supplier": {
+        "name": "Upstream"
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "AES-128-GCM",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {}
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "SHA-256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {}
+      }
+    }
+  ],
+  "serialNumber": "urn:uuid:00000000-0000-4000-8000-000000000002",
+  "dependencies": [
+    {
+      "ref": "pkg:generic/esp-idf@5.2.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:generic/mbedtls@3.5.0",
+      "dependsOn": []
+    }
+  ]
+}

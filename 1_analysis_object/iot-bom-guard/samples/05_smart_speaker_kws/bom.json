@@ -1,0 +1,38 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "version": 1,
+  "metadata": {},
+  "components": [
+    {
+      "type": "library",
+      "bom-ref": "pkg:generic/freertos@10.4.1",
+      "name": "freertos",
+      "version": "10.4.1",
+      "purl": "pkg:generic/freertos@10.4.1",
+      "supplier": {
+        "name": "Upstream"
+      }
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:generic/mbedtls@3.6.0",
+      "name": "mbedtls",
+      "version": "3.6.0",
+      "purl": "pkg:generic/mbedtls@3.6.0",
+      "supplier": {
+        "name": "Upstream"
+      }
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:generic/paho-mqtt@1.3.13",
+      "name": "paho-mqtt",
+      "version": "1.3.13",
+      "purl": "pkg:generic/paho-mqtt@1.3.13",
+      "supplier": {
+        "name": "Upstream"
+      }
+    }
+  ]
+}

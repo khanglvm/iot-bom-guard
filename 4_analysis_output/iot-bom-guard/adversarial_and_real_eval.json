@@ -1,0 +1,163 @@
+{
+  "adversarial_cases": [
+    {
+      "case": "adv1_stripped_elf",
+      "planted_defect": "S1_MISSING_COMPONENT (stripped mbedTLS binary)",
+      "detected": false,
+      "root_cause": "Symbol/version strings stripped; static string signatures cannot recover library identity without function-CFG binary matching."
+    },
+    {
+      "case": "adv2_obfuscated_tflite",
+      "planted_defect": "A1_SHADOW_AI_MODEL (XOR-masked .dat payload)",
+      "detected": false,
+      "root_cause": "XOR encryption masks FlatBuffer magic 'TFL3' and file extension; requires dynamic memory-dump extraction at inference time."
+    },
+    {
+      "case": "adv3_embedded_c_array_tfl3",
+      "planted_defect": "A1_SHADOW_AI_MODEL (renamed C-array with TFL3 bytes)",
+      "detected": true,
+      "root_cause": "Detected via FlatBuffer byte-sequence signature 0x54,0x46,0x4c,0x33 even when symbol & filename are renamed."
+    },
+    {
+      "case": "adv4_renamed_privkey_conf",
+      "planted_defect": "C3_CERT_OR_KEY_DEFECT (PEM key inside .cfg file)",
+      "detected": true,
+      "root_cause": "Detected via content-based PEM key scanner independent of file extension."
+    }
+  ],
+  "adversarial_recall": 0.5,
+  "real_upstream_extractions": {
+    "matter-dac-sample": {
+      "artifact_id": "matter-dac-sample",
+      "artifact_dir": "/Volumes/Data/projects/personal/iot-bom-guard/real-eval/matter-dac-sample",
+      "files_scanned": 6,
+      "software": [],
+      "crypto": [
+        {
+          "algorithm": "ECDSA-P256",
+          "category": "signature",
+          "source_file": "Chip-Development-PAA-Cert.der",
+          "detail": "cert curve=id-ecPublicKey(prime256v1)"
+        },
+        {
+          "algorithm": "ECDSA-P256",
+          "category": "signature",
+          "source_file": "Chip-Development-PAA-Cert.pem",
+          "detail": "cert curve=id-ecPublicKey(prime256v1)"
+        },
+        {
+          "algorithm": "ML-DSA-44",
+          "category": "pqc-sig",
+          "source_file": "Chip-Development-PAA-ML-DSA-44-Key.der",
+          "detail": "NIST FIPS 204 key/cert asset"
+        },
+        {
+          "algorithm": "ML-DSA-44",
+          "category": "pqc-sig",
+          "source_file": "Chip-Development-PAA-ML-DSA-44-Key.pem",
+          "detail": "NIST FIPS 204 key/cert asset"
+        }
+      ],
+      "certificates": [
+        {
+          "source_file": "Chip-Development-PAA-Cert.der",
+          "subject": "CN=Matter Development PAA",
+          "issuer": "CN=Matter Development PAA",
+          "key_algorithm": "id-ecPublicKey(prime256v1)",
+          "key_bits": 0,
+          "sig_algorithm": "ecdsa-with-SHA256",
+          "not_after": "Dec 31 23:59:59 9999 GMT",
+          "expired": false,
+          "is_matter_dac": true
+        },
+        {
+          "source_file": "Chip-Development-PAA-Cert.pem",
+          "subject": "CN=Matter Development PAA",
+          "issuer": "CN=Matter Development PAA",
+          "key_algorithm": "id-ecPublicKey(prime256v1)",
+          "key_bits": 0,
+          "sig_algorithm": "ecdsa-with-SHA256",
+          "not_after": "Dec 31 23:59:59 9999 GMT",
+          "expired": false,
+          "is_matter_dac": true
+        }
+      ],
+      "key_leaks": [
+        {
+          "source_file": "Chip-Development-PAA-Key.pem",
+          "kind": "pem_private_key",
+          "snippet": "PEM PRIVATE KEY embedded in artifact"
+        },
+        {
+          "source_file": "Chip-Development-PAA-ML-DSA-44-Key.pem",
+          "kind": "pem_private_key",
+          "snippet": "PEM PRIVATE KEY embedded in artifact"
+        }
+      ],
+      "ai_models": []
+    },
+    "tflite-micro-sample": {
+      "artifact_id": "tflite-micro-sample",
+      "artifact_dir": "/Volumes/Data/projects/personal/iot-bom-guard/real-eval/tflite-micro-sample",
+      "files_scanned": 5,
+      "software": [],
+      "crypto": [],
+      "certificates": [],
+      "key_leaks": [],
+      "ai_models": [
+        {
+          "name": "keyword_scrambled",
+          "format": "tflite",
+          "source_file": "keyword_scrambled.tflite",
+          "sha256": "2335faf0a066193cfbd499ebabcce06629c223ec24afbd1f27aaaf0a4273b1a1",
+          "size_bytes": 34576,
+          "quantization": "FP32",
+          "operators": [],
+          "privacy_sensitive": true,
+          "modality_hints": [
+            "keyword"
+          ]
+        },
+        {
+          "name": "keyword_scrambled_8bit",
+          "format": "tflite",
+          "source_file": "keyword_scrambled_8bit.tflite",
+          "sha256": "1d5e0e5c9a7369ca34543fefb46e3047cd6db281adcd8bb8a96aba0a48e88757",
+          "size_bytes": 29632,
+          "quantization": "INT8",
+          "operators": [],
+          "privacy_sensitive": true,
+          "modality_hints": [
+            "keyword"
+          ]
+        },
+        {
+          "name": "person_detect",
+          "format": "tflite",
+          "source_file": "person_detect.tflite",
+          "sha256": "808cfdfc0cf3a6fa6f6fa26bfa379ea97c16d5db7334637766e39c3408502e9d",
+          "size_bytes": 300568,
+          "quantization": "FP32",
+          "operators": [],
+          "privacy_sensitive": true,
+          "modality_hints": [
+            "person_detect"
+          ]
+        },
+        {
+          "name": "person_detect_vela",
+          "format": "tflite",
+          "source_file": "person_detect_vela.tflite",
+          "sha256": "330d1c883867ef3f02524d3c100a58957ba712610590dd8cd07efad338ca2e5a",
+          "size_bytes": 269728,
+          "quantization": "INT8",
+          "operators": [],
+          "privacy_sensitive": true,
+          "modality_hints": [
+            "person_detect"
+          ]
+        }
+      ]
+    }
+  }
+}

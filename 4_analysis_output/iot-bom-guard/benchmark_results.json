@@ -1,0 +1,1392 @@
+{
+  "devices_evaluated": 12,
+  "clean_controls": 3,
+  "clean_control_false_positives": 0,
+  "total_ground_truth_rule_instances": 48,
+  "total_findings_emitted": 66,
+  "domain_totals": {
+    "SBOM": 19,
+    "CBOM": 31,
+    "AI-BOM": 6,
+    "CROSS-BOM": 10
+  },
+  "triage_totals": {
+    "AUTOMATED": 62,
+    "HYBRID_MANUAL": 4,
+    "UNVERIFIABLE_STATIC": 0
+  },
+  "total_runtime_ms": 33.36,
+  "avg_runtime_ms_per_device": 2.78,
+  "per_device_runtime_ms": {
+    "01_matter_smart_lock_clean": 7.72,
+    "02_esp32_doorbell_camera": 0.32,
+    "03_medical_ecg_wearable": 0.36,
+    "04_home_router_openwrt": 7.81,
+    "05_smart_speaker_kws": 0.33,
+    "06_industrial_plc_gateway": 0.19,
+    "07_matter_thermostat_bad_dac": 7.92,
+    "08_edge_ai_camera_onnx": 0.4,
+    "09_zephyr_pqc_sensor_clean": 7.7,
+    "10_smart_hub_voice_llm_clean": 0.28,
+    "11_ip_camera_legacy_ssl": 0.17,
+    "12_smart_meter_shadow_crypto": 0.14
+  },
+  "baselines": {
+    "Baseline_SBOM_Only": {
+      "tp": 13,
+      "fp": 0,
+      "fn": 35,
+      "tn": 132,
+      "precision": 1.0,
+      "recall": 0.2708,
+      "f1": 0.4262,
+      "fpr": 0.0,
+      "fnr": 0.7292
+    },
+    "Baseline_CBOM_Only": {
+      "tp": 19,
+      "fp": 0,
+      "fn": 29,
+      "tn": 132,
+      "precision": 1.0,
+      "recall": 0.3958,
+      "f1": 0.5672,
+      "fpr": 0.0,
+      "fnr": 0.6042
+    },
+    "Baseline_AIBOM_Only": {
+      "tp": 6,
+      "fp": 0,
+      "fn": 42,
+      "tn": 132,
+      "precision": 1.0,
+      "recall": 0.125,
+      "f1": 0.2222,
+      "fpr": 0.0,
+      "fnr": 0.875
+    },
+    "Baseline_Siloed_Union": {
+      "tp": 38,
+      "fp": 0,
+      "fn": 10,
+      "tn": 132,
+      "precision": 1.0,
+      "recall": 0.7917,
+      "f1": 0.8837,
+      "fpr": 0.0,
+      "fnr": 0.2083
+    },
+    "IoTBOMGuard_Unified": {
+      "tp": 48,
+      "fp": 0,
+      "fn": 0,
+      "tn": 132,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "fnr": 0.0
+    }
+  },
+  "unified_per_rule": {
+    "A1_SHADOW_AI_MODEL": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 0
+    },
+    "A2_MODEL_INTEGRITY_MISMATCH": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 0
+    },
+    "A3_MISSING_AI_GOVERNANCE": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 0
+    },
+    "C1_SHADOW_CRYPTO": {
+      "tp": 5,
+      "fp": 0,
+      "fn": 0
+    },
+    "C2_DEPRECATED_CRYPTO": {
+      "tp": 8,
+      "fp": 0,
+      "fn": 0
+    },
+    "C3_CERT_OR_KEY_DEFECT": {
+      "tp": 4,
+      "fp": 0,
+      "fn": 0
+    },
+    "C4_PQC_UNREADINESS": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 0
+    },
+    "S1_MISSING_COMPONENT": {
+      "tp": 4,
+      "fp": 0,
+      "fn": 0
+    },
+    "S2_VERSION_MISMATCH": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+    },
+    "S3_PHANTOM_COMPONENT": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 0
+    },
+    "S4_VULNERABLE_COMPONENT": {
+      "tp": 6,
+      "fp": 0,
+      "fn": 0
+    },
+    "X1_AI_RUNTIME_ORPHAN": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 0
+    },
+    "X2_CRYPTO_LIB_ORPHAN": {
+      "tp": 3,
+      "fp": 0,
+      "fn": 0
+    },
+    "X3_SENSITIVE_AI_WEAK_CRYPTO": {
+      "tp": 3,
+      "fp": 0,
+      "fn": 0
+    },
+    "X4_BOM_FORMAT_SCHEMA_GAP": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 0
+    }
+  },
+  "reports": [
+    {
+      "artifact_id": "01_matter_smart_lock_clean",
+      "bom_format": "CycloneDX 1.6",
+      "files_scanned": 2,
+      "counts": {
+        "SBOM": 0,
+        "CBOM": 0,
+        "AI-BOM": 0,
+        "CROSS-BOM": 0,
+        "TOTAL": 0
+      },
+      "triage_summary": {
+        "AUTOMATED": 0,
+        "HYBRID_MANUAL": 0,
+        "UNVERIFIABLE_STATIC": 0
+      },
+      "unverifiable_notes": [
+        "Hardware root-of-trust key storage (TEE/Secure Element fuses) cannot be verified purely from static firmware images.",
+        "Dynamically fetched cloud AI weights or runtime OTA models outside the firmware image require live network telemetry.",
+        "Training data licensing legality and consent records declared in AI-BOM require organizational audit beyond static hashing."
+      ],
+      "findings": []
+    },
+    {
+      "artifact_id": "02_esp32_doorbell_camera",
+      "bom_format": "CycloneDX 1.6",
+      "files_scanned": 3,
+      "counts": {
+        "SBOM": 2,
+        "CBOM": 1,
+        "AI-BOM": 1,
+        "CROSS-BOM": 2,
+        "TOTAL": 6
+      },
+      "triage_summary": {
+        "AUTOMATED": 6,
+        "HYBRID_MANUAL": 0,
+        "UNVERIFIABLE_STATIC": 0
+      },
+      "unverifiable_notes": [
+        "Hardware root-of-trust key storage (TEE/Secure Element fuses) cannot be verified purely from static firmware images.",
+        "Dynamically fetched cloud AI weights or runtime OTA models outside the firmware image require live network telemetry.",
+        "Training data licensing legality and consent records declared in AI-BOM require organizational audit beyond static hashing."
+      ],
+      "findings": [
+        {
+          "rule_id": "S1_MISSING_COMPONENT",
+          "domain": "SBOM",
+          "severity": "HIGH",
+          "automation": "AUTOMATED",
+          "subject": "tflite-micro",
+          "message": "Component 'tflite-micro' (v1.0.2) extracted from device artifact is absent from declared SBOM.",
+          "evidence": "firmware/app.bin(binary_string)",
+          "mandates": [
+            "NTIA-MinElem",
+            "EO-14028",
+            "EU-CRA-AnnexI",
+            "FDA-524B"
+          ]
+        },
+        {
+          "rule_id": "S4_VULNERABLE_COMPONENT",
+          "domain": "SBOM",
+          "severity": "CRITICAL",
+          "automation": "AUTOMATED",
+          "subject": "mbedtls@3.5.0",
+          "message": "CVE-2024-28960: mbedTLS heap buffer over-read / timing oracle before 3.5.2 (observed v3.5.0 <= 3.5.1).",
+          "evidence": "firmware/app.bin",
+          "mandates": [
+            "EU-CRA-AnnexI",
+            "FDA-524B",
+            "NIST-SSDF"
+          ]
+        },
+        {
+          "rule_id": "C2_DEPRECATED_CRYPTO",
+          "domain": "CBOM",
+          "severity": "CRITICAL",
+          "automation": "AUTOMATED",
+          "subject": "HTTP-CLEARTEXT",
+          "message": "Deprecated or insecure cryptographic primitive/protocol 'HTTP-CLEARTEXT' violates NIST SP 800-131A / EU CRA.",
+          "evidence": "config/cloud.conf",
+          "mandates": [
+            "NIST-SP-800-131A",
+            "EU-CRA-AnnexI",
+            "Matter-1.4-Sec"
+          ]
+        },
+        {
+          "rule_id": "A1_SHADOW_AI_MODEL",
+          "domain": "AI-BOM",
+          "severity": "HIGH",
+          "automation": "AUTOMATED",
+          "subject": "models/person_face_detect_int8.tflite",
+          "message": "Embedded tflite model 'person_face_detect_int8' (628 B, quant=INT8) is absent from AI-BOM.",
+          "evidence": "sha256=395e0a6264106bac...; modality=['face']",
+          "mandates": [
+            "EU-AI-Act-AnnexIV",
+            "CycloneDX-1.6-MLBOM",
+            "SPDX-3.0-AI"
+          ]
+        },
+        {
+          "rule_id": "X1_AI_RUNTIME_ORPHAN",
+          "domain": "CROSS-BOM",
+          "severity": "HIGH",
+          "automation": "AUTOMATED",
+          "subject": "person_face_detect_int8",
+          "message": "Cross-BOM violation: Device embeds AI model(s) (person_face_detect_int8) but SBOM declares zero ML inference runtimes.",
+          "evidence": "declared_sbom_pkgs=['esp-idf', 'mbedtls']",
+          "mandates": [
+            "EU-CRA-AnnexI",
+            "EU-AI-Act-AnnexIV",
+            "SafeIoT-CrossBOM"
+          ]
+        },
+        {
+          "rule_id": "X3_SENSITIVE_AI_WEAK_CRYPTO",
+          "domain": "CROSS-BOM",
+          "severity": "CRITICAL",
+          "automation": "AUTOMATED",
+          "subject": "person_face_detect_int8(face)",
+          "message": "Cross-BOM privacy risk: Sensitive Edge-AI model(s) [person_face_detect_int8(face)] paired with weak/cleartext transport.",
+          "evidence": "observed_crypto=['AES-128-GCM', 'HTTP-CLEARTEXT', 'SHA-256']",
+          "mandates": [
+            "EU-AI-Act-AnnexIV",
+            "EU-CRA-AnnexI",
+            "FDA-524B",
+            "SafeIoT-CrossBOM"
+          ]
+        }
+      ]
+    },
+    {
+      "artifact_id": "03_medical_ecg_wearable",
+      "bom_format": "CycloneDX 1.6",
+      "files_scanned": 3,
+      "counts": {
+        "SBOM": 0,
+        "CBOM": 2,
+        "AI-BOM": 2,
+        "CROSS-BOM": 1,
+        "TOTAL": 5
+      },
+      "triage_summary": {
+        "AUTOMATED": 4,
+        "HYBRID_MANUAL": 1,
+        "UNVERIFIABLE_STATIC": 0
+      },
+      "unverifiable_notes": [
+        "Hardware root-of-trust key storage (TEE/Secure Element fuses) cannot be verified purely from static firmware images.",
+        "Dynamically fetched cloud AI weights or runtime OTA models outside the firmware image require live network telemetry.",
+        "Training data licensing legality and consent records declared in AI-BOM require organizational audit beyond static hashing."
+      ],
+      "findings": [
+        {
+          "rule_id": "C2_DEPRECATED_CRYPTO",
+          "domain": "CBOM",
+          "severity": "CRITICAL",
+          "automation": "AUTOMATED",
+          "subject": "AES-128-ECB",
+          "message": "Deprecated or insecure cryptographic primitive/protocol 'AES-128-ECB' violates NIST SP 800-131A / EU CRA.",
+          "evidence": "firmware/zephyr.elf",
+          "mandates": [
+            "NIST-SP-800-131A",
+            "EU-CRA-AnnexI",
+            "Matter-1.4-Sec"
+          ]
+        },
+        {
+          "rule_id": "C3_CERT_OR_KEY_DEFECT",
+          "domain": "CBOM",
+          "severity": "CRITICAL",
+          "automation": "AUTOMATED",
+          "subject": "src/crypto_cfg.h",
+          "message": "Hardcoded cryptographic secret (hardcoded_key_or_iv) embedded in device artifact.",
+          "evidence": "HARDCODED_AES_KEY = \"00112233445566778899aabbccddeeff",
+          "mandates": [
+            "Matter-1.4-DAC",
+            "EU-CRA-AnnexI",
+            "FDA-524B"
+          ]
+        },
+        {
+          "rule_id": "A2_MODEL_INTEGRITY_MISMATCH",
+          "domain": "AI-BOM",
+          "severity": "HIGH",
+          "automation": "AUTOMATED",
+          "subject": "ecg_arrhythmia_int8",
+          "message": "AI-BOM metadata for 'ecg_arrhythmia_int8' conflicts with extracted model binary: SHA-256 mismatch (declared deadbeefdead vs actual f957995fd2a5).",
+          "evidence": "models/ecg_arrhythmia_int8.tflite",
+          "mandates": [
+            "EU-AI-Act-AnnexIV",
+            "CycloneDX-1.6-MLBOM"
+          ]
+        },
+        {
+          "rule_id": "A3_MISSING_AI_GOVERNANCE",
+          "domain": "AI-BOM",
+          "severity": "MEDIUM",
+          "automation": "HYBRID_MANUAL",
+          "subject": "ecg_arrhythmia_int8",
+          "message": "AI-BOM entry 'ecg_arrhythmia_int8' omits EU AI Act Annex IV governance fields: training dataset provenance, intended use, privacy/ethical risk disclosure.",
+          "evidence": "declared_aibom",
+          "mandates": [
+            "EU-AI-Act-AnnexIV",
+            "SPDX-3.0-AI"
+          ]
+        },
+        {
+          "rule_id": "X3_SENSITIVE_AI_WEAK_CRYPTO",
+          "domain": "CROSS-BOM",
+          "severity": "CRITICAL",
+          "automation": "AUTOMATED",
+          "subject": "ecg_arrhythmia_int8(arrhythmia,ecg)",
+          "message": "Cross-BOM privacy risk: Sensitive Edge-AI model(s) [ecg_arrhythmia_int8(arrhythmia,ecg)] paired with weak/cleartext transport.",
+          "evidence": "observed_crypto=['AES-128-ECB']",
+          "mandates": [
+            "EU-AI-Act-AnnexIV",
+            "EU-CRA-AnnexI",
+            "FDA-524B",
+            "SafeIoT-CrossBOM"
+          ]
+        }
+      ]
+    },
+    {
+      "artifact_id": "04_home_router_openwrt",
+      "bom_format": "CycloneDX 1.6",
+      "files_scanned": 2,
+      "counts": {
+        "SBOM": 6,
+        "CBOM": 7,
+        "AI-BOM": 0,
+        "CROSS-BOM": 0,
+        "TOTAL": 13
+      },
+      "triage_summary": {
+        "AUTOMATED": 12,
+        "HYBRID_MANUAL": 1,
+        "UNVERIFIABLE_STATIC": 0
+      },
+      "unverifiable_notes": [
+        "Hardware root-of-trust key storage (TEE/Secure Element fuses) cannot be verified purely from static firmware images.",
+        "Dynamically fetched cloud AI weights or runtime OTA models outside the firmware image require live network telemetry.",
+        "Training data licensing legality and consent records declared in AI-BOM require organizational audit beyond static hashing."
+      ],
+      "findings": [
+        {
+          "rule_id": "S2_VERSION_MISMATCH",
+          "domain": "SBOM",
+          "severity": "HIGH",
+          "automation": "AUTOMATED",
+          "subject": "busybox",
+          "message": "SBOM declares 'busybox' v1.36.1, but device artifact contains v1.35.0.",
+          "evidence": "bin/rootfs.img(binary_string)",
+          "mandates": [
+            "NTIA-MinElem",
+            "EU-CRA-AnnexI",
+            "NIST-SSDF"
+          ]
+        },
+        {
+          "rule_id": "S2_VERSION_MISMATCH",
+          "domain": "SBOM",
+          "severity": "HIGH",
+          "automation": "AUTOMATED",
+          "subject": "openssl",
+          "message": "SBOM declares 'openssl' v3.0.15, but device artifact contains v3.0.10.",
+          "evidence": "bin/rootfs.img(binary_string)",
+          "mandates": [
+            "NTIA-MinElem",
+            "EU-CRA-AnnexI",
+            "NIST-SSDF"
+          ]
+        },
+        {
+          "rule_id": "S3_PHANTOM_COMPONENT",
+          "domain": "SBOM",
+          "severity": "MEDIUM",
+          "automation": "HYBRID_MANUAL",
+          "subject": "wolfssl",
+          "message": "SBOM declares 'wolfssl' v5.7.0, but zero supporting evidence was found in the firmware/SDK.",
+          "evidence": "declared_purl=pkg:generic/wolfssl@5.7.0",
+          "mandates": [
+            "NTIA-MinElem",
+            "OMB-M-22-18"
+          ]
+        },
+        {
+          "rule_id": "S4_VULNERABLE_COMPONENT",
+          "domain": "SBOM",
+          "severity": "CRITICAL",
+          "automation": "AUTOMATED",
+          "subject": "busybox@1.35.0",
+          "message": "CVE-2022-48174: BusyBox ash shell arbitrary code execution via stack overflow (observed v1.35.0 <= 1.36.0).",
+          "evidence": "bin/rootfs.img",
+          "mandates": [
+            "EU-CRA-AnnexI",
+            "FDA-524B",
+            "NIST-SSDF"
+          ]
+        },
+        {
+          "rule_id": "S4_VULNERABLE_COMPONENT",
+          "domain": "SBOM",
+          "severity": "CRITICAL",
+          "automation": "AUTOMATED",
+          "subject": "dropbear@2022.83",
+          "message": "CVE-2023-48795: Dropbear SSH Terrapin prefix truncation attack before 2024.84 (observed v2022.83 <= 2022.83).",
+          "evidence": "bin/rootfs.img",
+          "mandates": [
+            "EU-CRA-AnnexI",
+            "FDA-524B",
+            "NIST-SSDF"
+          ]
+        },
+        {
+          "rule_id": "S4_VULNERABLE_COMPONENT",
+          "domain": "SBOM",
+          "severity": "CRITICAL",
+          "automation": "AUTOMATED",
+          "subject": "openssl@3.0.10",
+          "message": "CVE-2024-5535: OpenSSL SSL_select_next_proto buffer over-read (observed v3.0.10 <= 3.0.13).",
+          "evidence": "bin/rootfs.img",
+          "mandates": [
+            "EU-CRA-AnnexI",
+            "FDA-524B",
+            "NIST-SSDF"
+          ]
+        },
+        {
+          "rule_id": "C1_SHADOW_CRYPTO",
+          "domain": "CBOM",
+          "severity": "HIGH",
+          "automation": "AUTOMATED",
+          "subject": "RSA-1024",
+          "message": "Cryptographic primitive/protocol 'RSA-1024' extracted from device is undeclared in CBOM.",
+          "evidence": "etc/ssl/router.pem",
+          "mandates": [
+            "OMB-M-23-02",
+            "NSM-10",
+            "NIST-IR-8547",
+            "CycloneDX-1.6-CBOM"
+          ]
+        },
+        {
+          "rule_id": "C1_SHADOW_CRYPTO",
+          "domain": "CBOM",
+          "severity": "HIGH",
+          "automation": "AUTOMATED",
+          "subject": "SHA-1",
+          "message": "Cryptographic primitive/protocol 'SHA-1' extracted from device is undeclared in CBOM.",
+          "evidence": "etc/ssl/router.pem",
+          "mandates": [
+            "OMB-M-23-02",
+            "NSM-10",
+            "NIST-IR-8547",
+            "CycloneDX-1.6-CBOM"
+          ]
+        },
+        {
+          "rule_id": "C1_SHADOW_CRYPTO",
+          "domain": "CBOM",
+          "severity": "HIGH",
+          "automation": "AUTOMATED",
+          "subject": "TLS-1.0",
+          "message": "Cryptographic primitive/protocol 'TLS-1.0' extracted from device is undeclared in CBOM.",
+          "evidence": "bin/rootfs.img",
+          "mandates": [
+            "OMB-M-23-02",
+            "NSM-10",
+            "NIST-IR-8547",
+            "CycloneDX-1.6-CBOM"
+          ]
+        },
+        {
+          "rule_id": "C2_DEPRECATED_CRYPTO",
+          "domain": "CBOM",
+          "severity": "CRITICAL",
+          "automation": "AUTOMATED",
+          "subject": "RSA-1024",
+          "message": "Deprecated or insecure cryptographic primitive/protocol 'RSA-1024' violates NIST SP 800-131A / EU CRA.",
+          "evidence": "etc/ssl/router.pem",
+          "mandates": [
+            "NIST-SP-800-131A",
+            "EU-CRA-AnnexI",
+            "Matter-1.4-Sec"
+          ]
+        },
+        {
+          "rule_id": "C2_DEPRECATED_CRYPTO",
+          "domain": "CBOM",
+          "severity": "CRITICAL",
+          "automation": "AUTOMATED",
+          "subject": "SHA-1",
+          "message": "Deprecated or insecure cryptographic primitive/protocol 'SHA-1' violates NIST SP 800-131A / EU CRA.",
+          "evidence": "etc/ssl/router.pem",
+          "mandates": [
+            "NIST-SP-800-131A",
+            "EU-CRA-AnnexI",
+            "Matter-1.4-Sec"
+          ]
+        },
+        {
+          "rule_id": "C2_DEPRECATED_CRYPTO",
+          "domain": "CBOM",
+          "severity": "CRITICAL",
+          "automation": "AUTOMATED",
+          "subject": "TLS-1.0",
+          "message": "Deprecated or insecure cryptographic primitive/protocol 'TLS-1.0' violates NIST SP 800-131A / EU CRA.",
+          "evidence": "bin/rootfs.img",
+          "mandates": [
+            "NIST-SP-800-131A",
+            "EU-CRA-AnnexI",
+            "Matter-1.4-Sec"
+          ]
+        },
+        {
+          "rule_id": "C3_CERT_OR_KEY_DEFECT",
+          "domain": "CBOM",
+          "severity": "CRITICAL",
+          "automation": "AUTOMATED",
+          "subject": "etc/ssl/router.pem",
+          "message": "Non-compliant X.509 certificate 'etc/ssl/router.pem': weak RSA key (1024 bits < 2048); deprecated signature algorithm (sha1WithRSAEncryption).",
+          "evidence": "subject=CN=HomeRouter-Admin; key=rsaEncryption(1024b); sig=sha1WithRSAEncryption",
+          "mandates": [
+            "Matter-1.4-DAC",
+            "EU-CRA-AnnexI",
+            "FDA-524B"
+          ]
+        }
+      ]
+    },
+    {
+      "artifact_id": "05_smart_speaker_kws",
+      "bom_format": "CycloneDX 1.6",
+      "files_scanned": 3,
+      "counts": {
+        "SBOM": 1,
+        "CBOM": 1,
+        "AI-BOM": 1,
+        "CROSS-BOM": 3,
+        "TOTAL": 6
+      },
+      "triage_summary": {
+        "AUTOMATED": 6,
+        "HYBRID_MANUAL": 0,
+        "UNVERIFIABLE_STATIC": 0
+      },
+      "unverifiable_notes": [
+        "Hardware root-of-trust key storage (TEE/Secure Element fuses) cannot be verified purely from static firmware images.",
+        "Dynamically fetched cloud AI weights or runtime OTA models outside the firmware image require live network telemetry.",
+        "Training data licensing legality and consent records declared in AI-BOM require organizational audit beyond static hashing."
+      ],
+      "findings": [
+        {
+          "rule_id": "S4_VULNERABLE_COMPONENT",
+          "domain": "SBOM",
+          "severity": "CRITICAL",
+          "automation": "AUTOMATED",
+          "subject": "freertos@10.4.1",
+          "message": "CVE-2021-31572: FreeRTOS kernel integer overflow in stream buffer allocation (observed v10.4.1 <= 10.4.2).",
+          "evidence": "firmware/speaker.bin",
+          "mandates": [
+            "EU-CRA-AnnexI",
+            "FDA-524B",
+            "NIST-SSDF"
+          ]
+        },
+        {
+          "rule_id": "C2_DEPRECATED_CRYPTO",
+          "domain": "CBOM",
+          "severity": "CRITICAL",
+          "automation": "AUTOMATED",
+          "subject": "HTTP-CLEARTEXT",
+          "message": "Deprecated or insecure cryptographic primitive/protocol 'HTTP-CLEARTEXT' violates NIST SP 800-131A / EU CRA.",
+          "evidence": "config/mqtt.conf",
+          "mandates": [
+            "NIST-SP-800-131A",
+            "EU-CRA-AnnexI",
+            "Matter-1.4-Sec"
+          ]
+        },
+        {
+          "rule_id": "A1_SHADOW_AI_MODEL",
+          "domain": "AI-BOM",
+          "severity": "HIGH",
+          "automation": "AUTOMATED",
+          "subject": "src/kws_voice_model_data.h",
+          "message": "Embedded c_weight_array model 'kws_voice_model_data' (105 B, quant=INT8) is absent from AI-BOM.",
+          "evidence": "sha256=4a6e905e65395aa0...; modality=['kws', 'voice']",
+          "mandates": [
+            "EU-AI-Act-AnnexIV",
+            "CycloneDX-1.6-MLBOM",
+            "SPDX-3.0-AI"
+          ]
+        },
+        {
+          "rule_id": "X1_AI_RUNTIME_ORPHAN",
+          "domain": "CROSS-BOM",
+          "severity": "HIGH",
+          "automation": "AUTOMATED",
+          "subject": "kws_voice_model_data",
+          "message": "Cross-BOM violation: Device embeds AI model(s) (kws_voice_model_data) but SBOM declares zero ML inference runtimes.",
+          "evidence": "declared_sbom_pkgs=['freertos', 'mbedtls', 'paho-mqtt']",
+          "mandates": [
+            "EU-CRA-AnnexI",
+            "EU-AI-Act-AnnexIV",
+            "SafeIoT-CrossBOM"
+          ]
+        },
+        {
+          "rule_id": "X3_SENSITIVE_AI_WEAK_CRYPTO",
+          "domain": "CROSS-BOM",
+          "severity": "CRITICAL",
+          "automation": "AUTOMATED",
+          "subject": "kws_voice_model_data(kws,voice)",
+          "message": "Cross-BOM privacy risk: Sensitive Edge-AI model(s) [kws_voice_model_data(kws,voice)] paired with weak/cleartext transport.",
+          "evidence": "observed_crypto=['HTTP-CLEARTEXT']",
+          "mandates": [
+            "EU-AI-Act-AnnexIV",
+            "EU-CRA-AnnexI",
+            "FDA-524B",
+            "SafeIoT-CrossBOM"
+          ]
+        },
+        {
+          "rule_id": "X4_BOM_FORMAT_SCHEMA_GAP",
+          "domain": "CROSS-BOM",
+          "severity": "MEDIUM",
+          "automation": "AUTOMATED",
+          "subject": "CycloneDX",
+          "message": "BOM fails NTIA/CycloneDX/SPDX minimum-element metadata requirements: missing supplier, timestamp, serialNumber/spdxId, dependency_relationships.",
+          "evidence": "bom.json",
+          "mandates": [
+            "NTIA-MinElem",
+            "CycloneDX-1.6",
+            "SPDX-3.0"
+          ]
+        }
+      ]
+    },
+    {
+      "artifact_id": "06_industrial_plc_gateway",
+      "bom_format": "SPDX SPDX-3.0",
+      "files_scanned": 2,
+      "counts": {
+        "SBOM": 2,
+        "CBOM": 6,
+        "AI-BOM": 0,
+        "CROSS-BOM": 0,
+        "TOTAL": 8
+      },
+      "triage_summary": {
+        "AUTOMATED": 8,
+        "HYBRID_MANUAL": 0,
+        "UNVERIFIABLE_STATIC": 0
+      },
+      "unverifiable_notes": [
+        "Hardware root-of-trust key storage (TEE/Secure Element fuses) cannot be verified purely from static firmware images.",
+        "Dynamically fetched cloud AI weights or runtime OTA models outside the firmware image require live network telemetry.",
+        "Training data licensing legality and consent records declared in AI-BOM require organizational audit beyond static hashing."
+      ],
+      "findings": [
+        {
+          "rule_id": "S4_VULNERABLE_COMPONENT",
+          "domain": "SBOM",
+          "severity": "CRITICAL",
+          "automation": "AUTOMATED",
+          "subject": "lwip@2.1.2",
+          "message": "CVE-2020-22283: lwIP ICMPv6 packet buffer overflow (observed v2.1.2 <= 2.1.2).",
+          "evidence": "firmware/plc.elf",
+          "mandates": [
+            "EU-CRA-AnnexI",
+            "FDA-524B",
+            "NIST-SSDF"
+          ]
+        },
+        {
+          "rule_id": "S4_VULNERABLE_COMPONENT",
+          "domain": "SBOM",
+          "severity": "CRITICAL",
+          "automation": "AUTOMATED",
+          "subject": "mosquitto@2.0.14",
+          "message": "CVE-2023-28366: Eclipse Mosquitto memory leak DoS via QoS 2 PUBLISH (observed v2.0.14 <= 2.0.15).",
+          "evidence": "firmware/plc.elf",
+          "mandates": [
+            "EU-CRA-AnnexI",
+            "FDA-524B",
+            "NIST-SSDF"
+          ]
+        },
+        {
+          "rule_id": "C1_SHADOW_CRYPTO",
+          "domain": "CBOM",
+          "severity": "HIGH",
+          "automation": "AUTOMATED",
+          "subject": "MD5",
+          "message": "Cryptographic primitive/protocol 'MD5' extracted from device is undeclared in CBOM.",
+          "evidence": "firmware/plc.elf",
+          "mandates": [
+            "OMB-M-23-02",
+            "NSM-10",
+            "NIST-IR-8547",
+            "CycloneDX-1.6-CBOM"
+          ]
+        },
+        {
+          "rule_id": "C1_SHADOW_CRYPTO",
+          "domain": "CBOM",
+          "severity": "HIGH",
+          "automation": "AUTOMATED",
+          "subject": "RC4",
+          "message": "Cryptographic primitive/protocol 'RC4' extracted from device is undeclared in CBOM.",
+          "evidence": "firmware/plc.elf",
+          "mandates": [
+            "OMB-M-23-02",
+            "NSM-10",
+            "NIST-IR-8547",
+            "CycloneDX-1.6-CBOM"
+          ]
+        },
+        {
+          "rule_id": "C2_DEPRECATED_CRYPTO",
+          "domain": "CBOM",
+          "severity": "CRITICAL",
+          "automation": "AUTOMATED",
+          "subject": "MD5",
+          "message": "Deprecated or insecure cryptographic primitive/protocol 'MD5' violates NIST SP 800-131A / EU CRA.",
+          "evidence": "firmware/plc.elf",
+          "mandates": [
+            "NIST-SP-800-131A",
+            "EU-CRA-AnnexI",
+            "Matter-1.4-Sec"
+          ]
+        },
+        {
+          "rule_id": "C2_DEPRECATED_CRYPTO",
+          "domain": "CBOM",
+          "severity": "CRITICAL",
+          "automation": "AUTOMATED",
+          "subject": "RC4",
+          "message": "Deprecated or insecure cryptographic primitive/protocol 'RC4' violates NIST SP 800-131A / EU CRA.",
+          "evidence": "firmware/plc.elf",
+          "mandates": [
+            "NIST-SP-800-131A",
+            "EU-CRA-AnnexI",
+            "Matter-1.4-Sec"
+          ]
+        },
+        {
+          "rule_id": "C3_CERT_OR_KEY_DEFECT",
+          "domain": "CBOM",
+          "severity": "CRITICAL",
+          "automation": "AUTOMATED",
+          "subject": "certs/device_priv.pem",
+          "message": "Hardcoded cryptographic secret (pem_private_key) embedded in device artifact.",
+          "evidence": "PEM PRIVATE KEY embedded in artifact",
+          "mandates": [
+            "Matter-1.4-DAC",
+            "EU-CRA-AnnexI",
+            "FDA-524B"
+          ]
+        },
+        {
+          "rule_id": "C4_PQC_UNREADINESS",
+          "domain": "CBOM",
+          "severity": "MEDIUM",
+          "automation": "AUTOMATED",
+          "subject": "RSA-2048",
+          "message": "Quantum-vulnerable asymmetric primitive 'RSA-2048' lacks nistQuantumSecurityLevel and pqcMigrationPlan in CBOM.",
+          "evidence": "declared_cbom",
+          "mandates": [
+            "OMB-M-23-02",
+            "NSM-10",
+            "NIST-IR-8547"
+          ]
+        }
+      ]
+    },
+    {
+      "artifact_id": "07_matter_thermostat_bad_dac",
+      "bom_format": "CycloneDX 1.6",
+      "files_scanned": 2,
+      "counts": {
+        "SBOM": 1,
+        "CBOM": 3,
+        "AI-BOM": 0,
+        "CROSS-BOM": 1,
+        "TOTAL": 5
+      },
+      "triage_summary": {
+        "AUTOMATED": 5,
+        "HYBRID_MANUAL": 0,
+        "UNVERIFIABLE_STATIC": 0
+      },
+      "unverifiable_notes": [
+        "Hardware root-of-trust key storage (TEE/Secure Element fuses) cannot be verified purely from static firmware images.",
+        "Dynamically fetched cloud AI weights or runtime OTA models outside the firmware image require live network telemetry.",
+        "Training data licensing legality and consent records declared in AI-BOM require organizational audit beyond static hashing."
+      ],
+      "findings": [
+        {
+          "rule_id": "S1_MISSING_COMPONENT",
+          "domain": "SBOM",
+          "severity": "HIGH",
+          "automation": "AUTOMATED",
+          "subject": "mbedtls",
+          "message": "Component 'mbedtls' (v3.6.0) extracted from device artifact is absent from declared SBOM.",
+          "evidence": "firmware.bin(binary_string)",
+          "mandates": [
+            "NTIA-MinElem",
+            "EO-14028",
+            "EU-CRA-AnnexI",
+            "FDA-524B"
+          ]
+        },
+        {
+          "rule_id": "C1_SHADOW_CRYPTO",
+          "domain": "CBOM",
+          "severity": "HIGH",
+          "automation": "AUTOMATED",
+          "subject": "RSA-1024",
+          "message": "Cryptographic primitive/protocol 'RSA-1024' extracted from device is undeclared in CBOM.",
+          "evidence": "certs/matter_dac.pem",
+          "mandates": [
+            "OMB-M-23-02",
+            "NSM-10",
+            "NIST-IR-8547",
+            "CycloneDX-1.6-CBOM"
+          ]
+        },
+        {
+          "rule_id": "C2_DEPRECATED_CRYPTO",
+          "domain": "CBOM",
+          "severity": "CRITICAL",
+          "automation": "AUTOMATED",
+          "subject": "RSA-1024",
+          "message": "Deprecated or insecure cryptographic primitive/protocol 'RSA-1024' violates NIST SP 800-131A / EU CRA.",
+          "evidence": "certs/matter_dac.pem",
+          "mandates": [
+            "NIST-SP-800-131A",
+            "EU-CRA-AnnexI",
+            "Matter-1.4-Sec"
+          ]
+        },
+        {
+          "rule_id": "C3_CERT_OR_KEY_DEFECT",
+          "domain": "CBOM",
+          "severity": "CRITICAL",
+          "automation": "AUTOMATED",
+          "subject": "certs/matter_dac.pem",
+          "message": "Non-compliant X.509 certificate 'certs/matter_dac.pem': weak RSA key (1024 bits < 2048); Matter DAC must use ECDSA P-256, found rsaEncryption.",
+          "evidence": "subject=CN=Matter DAC Thermostat; key=rsaEncryption(1024b); sig=sha256WithRSAEncryption",
+          "mandates": [
+            "Matter-1.4-DAC",
+            "EU-CRA-AnnexI",
+            "FDA-524B"
+          ]
+        },
+        {
+          "rule_id": "X2_CRYPTO_LIB_ORPHAN",
+          "domain": "CROSS-BOM",
+          "severity": "HIGH",
+          "automation": "AUTOMATED",
+          "subject": "cbom-sbom-link",
+          "message": "Cross-BOM violation: CBOM/device uses cryptographic primitives, but SBOM declares zero cryptographic libraries (e.g., mbedtls/openssl/wolfssl).",
+          "evidence": "crypto=['AES-128-CCM', 'ECDSA-P256', 'RSA-1024']",
+          "mandates": [
+            "OMB-M-23-02",
+            "EU-CRA-AnnexI",
+            "SafeIoT-CrossBOM"
+          ]
+        }
+      ]
+    },
+    {
+      "artifact_id": "08_edge_ai_camera_onnx",
+      "bom_format": "CycloneDX 1.6",
+      "files_scanned": 2,
+      "counts": {
+        "SBOM": 1,
+        "CBOM": 0,
+        "AI-BOM": 2,
+        "CROSS-BOM": 0,
+        "TOTAL": 3
+      },
+      "triage_summary": {
+        "AUTOMATED": 2,
+        "HYBRID_MANUAL": 1,
+        "UNVERIFIABLE_STATIC": 0
+      },
+      "unverifiable_notes": [
+        "Hardware root-of-trust key storage (TEE/Secure Element fuses) cannot be verified purely from static firmware images.",
+        "Dynamically fetched cloud AI weights or runtime OTA models outside the firmware image require live network telemetry.",
+        "Training data licensing legality and consent records declared in AI-BOM require organizational audit beyond static hashing."
+      ],
+      "findings": [
+        {
+          "rule_id": "S4_VULNERABLE_COMPONENT",
+          "domain": "SBOM",
+          "severity": "CRITICAL",
+          "automation": "AUTOMATED",
+          "subject": "curl@8.2.1",
+          "message": "CVE-2023-38545: libcurl SOCKS5 heap-based buffer overflow (observed v8.2.1 <= 8.3.0).",
+          "evidence": "bin/cam.elf",
+          "mandates": [
+            "EU-CRA-AnnexI",
+            "FDA-524B",
+            "NIST-SSDF"
+          ]
+        },
+        {
+          "rule_id": "A2_MODEL_INTEGRITY_MISMATCH",
+          "domain": "AI-BOM",
+          "severity": "HIGH",
+          "automation": "AUTOMATED",
+          "subject": "face_reid",
+          "message": "AI-BOM metadata for 'face_reid' conflicts with extracted model binary: quantization mismatch (declared FP32 vs actual INT8).",
+          "evidence": "models/face_reid.onnx",
+          "mandates": [
+            "EU-AI-Act-AnnexIV",
+            "CycloneDX-1.6-MLBOM"
+          ]
+        },
+        {
+          "rule_id": "A3_MISSING_AI_GOVERNANCE",
+          "domain": "AI-BOM",
+          "severity": "MEDIUM",
+          "automation": "HYBRID_MANUAL",
+          "subject": "face_reid",
+          "message": "AI-BOM entry 'face_reid' omits EU AI Act Annex IV governance fields: privacy/ethical risk disclosure.",
+          "evidence": "declared_aibom",
+          "mandates": [
+            "EU-AI-Act-AnnexIV",
+            "SPDX-3.0-AI"
+          ]
+        }
+      ]
+    },
+    {
+      "artifact_id": "09_zephyr_pqc_sensor_clean",
+      "bom_format": "CycloneDX 1.6",
+      "files_scanned": 2,
+      "counts": {
+        "SBOM": 0,
+        "CBOM": 0,
+        "AI-BOM": 0,
+        "CROSS-BOM": 0,
+        "TOTAL": 0
+      },
+      "triage_summary": {
+        "AUTOMATED": 0,
+        "HYBRID_MANUAL": 0,
+        "UNVERIFIABLE_STATIC": 0
+      },
+      "unverifiable_notes": [
+        "Hardware root-of-trust key storage (TEE/Secure Element fuses) cannot be verified purely from static firmware images.",
+        "Dynamically fetched cloud AI weights or runtime OTA models outside the firmware image require live network telemetry.",
+        "Training data licensing legality and consent records declared in AI-BOM require organizational audit beyond static hashing."
+      ],
+      "findings": []
+    },
+    {
+      "artifact_id": "10_smart_hub_voice_llm_clean",
+      "bom_format": "CycloneDX 1.6",
+      "files_scanned": 2,
+      "counts": {
+        "SBOM": 0,
+        "CBOM": 0,
+        "AI-BOM": 0,
+        "CROSS-BOM": 0,
+        "TOTAL": 0
+      },
+      "triage_summary": {
+        "AUTOMATED": 0,
+        "HYBRID_MANUAL": 0,
+        "UNVERIFIABLE_STATIC": 0
+      },
+      "unverifiable_notes": [
+        "Hardware root-of-trust key storage (TEE/Secure Element fuses) cannot be verified purely from static firmware images.",
+        "Dynamically fetched cloud AI weights or runtime OTA models outside the firmware image require live network telemetry.",
+        "Training data licensing legality and consent records declared in AI-BOM require organizational audit beyond static hashing."
+      ],
+      "findings": []
+    },
+    {
+      "artifact_id": "11_ip_camera_legacy_ssl",
+      "bom_format": "CycloneDX 1.6",
+      "files_scanned": 1,
+      "counts": {
+        "SBOM": 4,
+        "CBOM": 6,
+        "AI-BOM": 0,
+        "CROSS-BOM": 2,
+        "TOTAL": 12
+      },
+      "triage_summary": {
+        "AUTOMATED": 12,
+        "HYBRID_MANUAL": 0,
+        "UNVERIFIABLE_STATIC": 0
+      },
+      "unverifiable_notes": [
+        "Hardware root-of-trust key storage (TEE/Secure Element fuses) cannot be verified purely from static firmware images.",
+        "Dynamically fetched cloud AI weights or runtime OTA models outside the firmware image require live network telemetry.",
+        "Training data licensing legality and consent records declared in AI-BOM require organizational audit beyond static hashing."
+      ],
+      "findings": [
+        {
+          "rule_id": "S1_MISSING_COMPONENT",
+          "domain": "SBOM",
+          "severity": "HIGH",
+          "automation": "AUTOMATED",
+          "subject": "openssl",
+          "message": "Component 'openssl' (v1.1.1t) extracted from device artifact is absent from declared SBOM.",
+          "evidence": "bin/ipcam.bin(binary_string)",
+          "mandates": [
+            "NTIA-MinElem",
+            "EO-14028",
+            "EU-CRA-AnnexI",
+            "FDA-524B"
+          ]
+        },
+        {
+          "rule_id": "S1_MISSING_COMPONENT",
+          "domain": "SBOM",
+          "severity": "HIGH",
+          "automation": "AUTOMATED",
+          "subject": "zlib",
+          "message": "Component 'zlib' (v1.2.11) extracted from device artifact is absent from declared SBOM.",
+          "evidence": "bin/ipcam.bin(binary_string)",
+          "mandates": [
+            "NTIA-MinElem",
+            "EO-14028",
+            "EU-CRA-AnnexI",
+            "FDA-524B"
+          ]
+        },
+        {
+          "rule_id": "S4_VULNERABLE_COMPONENT",
+          "domain": "SBOM",
+          "severity": "CRITICAL",
+          "automation": "AUTOMATED",
+          "subject": "openssl@1.1.1t",
+          "message": "CVE-2024-5535: OpenSSL SSL_select_next_proto buffer over-read (observed v1.1.1t <= 3.0.13).",
+          "evidence": "bin/ipcam.bin",
+          "mandates": [
+            "EU-CRA-AnnexI",
+            "FDA-524B",
+            "NIST-SSDF"
+          ]
+        },
+        {
+          "rule_id": "S4_VULNERABLE_COMPONENT",
+          "domain": "SBOM",
+          "severity": "CRITICAL",
+          "automation": "AUTOMATED",
+          "subject": "zlib@1.2.11",
+          "message": "CVE-2022-37434: zlib inflateGetHeader heap buffer overflow (observed v1.2.11 <= 1.2.12).",
+          "evidence": "bin/ipcam.bin",
+          "mandates": [
+            "EU-CRA-AnnexI",
+            "FDA-524B",
+            "NIST-SSDF"
+          ]
+        },
+        {
+          "rule_id": "C1_SHADOW_CRYPTO",
+          "domain": "CBOM",
+          "severity": "HIGH",
+          "automation": "AUTOMATED",
+          "subject": "3DES",
+          "message": "Cryptographic primitive/protocol '3DES' extracted from device is undeclared in CBOM.",
+          "evidence": "bin/ipcam.bin",
+          "mandates": [
+            "OMB-M-23-02",
+            "NSM-10",
+            "NIST-IR-8547",
+            "CycloneDX-1.6-CBOM"
+          ]
+        },
+        {
+          "rule_id": "C1_SHADOW_CRYPTO",
+          "domain": "CBOM",
+          "severity": "HIGH",
+          "automation": "AUTOMATED",
+          "subject": "SHA-1",
+          "message": "Cryptographic primitive/protocol 'SHA-1' extracted from device is undeclared in CBOM.",
+          "evidence": "bin/ipcam.bin",
+          "mandates": [
+            "OMB-M-23-02",
+            "NSM-10",
+            "NIST-IR-8547",
+            "CycloneDX-1.6-CBOM"
+          ]
+        },
+        {
+          "rule_id": "C1_SHADOW_CRYPTO",
+          "domain": "CBOM",
+          "severity": "HIGH",
+          "automation": "AUTOMATED",
+          "subject": "TLS-1.1",
+          "message": "Cryptographic primitive/protocol 'TLS-1.1' extracted from device is undeclared in CBOM.",
+          "evidence": "bin/ipcam.bin",
+          "mandates": [
+            "OMB-M-23-02",
+            "NSM-10",
+            "NIST-IR-8547",
+            "CycloneDX-1.6-CBOM"
+          ]
+        },
+        {
+          "rule_id": "C2_DEPRECATED_CRYPTO",
+          "domain": "CBOM",
+          "severity": "CRITICAL",
+          "automation": "AUTOMATED",
+          "subject": "3DES",
+          "message": "Deprecated or insecure cryptographic primitive/protocol '3DES' violates NIST SP 800-131A / EU CRA.",
+          "evidence": "bin/ipcam.bin",
+          "mandates": [
+            "NIST-SP-800-131A",
+            "EU-CRA-AnnexI",
+            "Matter-1.4-Sec"
+          ]
+        },
+        {
+          "rule_id": "C2_DEPRECATED_CRYPTO",
+          "domain": "CBOM",
+          "severity": "CRITICAL",
+          "automation": "AUTOMATED",
+          "subject": "SHA-1",
+          "message": "Deprecated or insecure cryptographic primitive/protocol 'SHA-1' violates NIST SP 800-131A / EU CRA.",
+          "evidence": "bin/ipcam.bin",
+          "mandates": [
+            "NIST-SP-800-131A",
+            "EU-CRA-AnnexI",
+            "Matter-1.4-Sec"
+          ]
+        },
+        {
+          "rule_id": "C2_DEPRECATED_CRYPTO",
+          "domain": "CBOM",
+          "severity": "CRITICAL",
+          "automation": "AUTOMATED",
+          "subject": "TLS-1.1",
+          "message": "Deprecated or insecure cryptographic primitive/protocol 'TLS-1.1' violates NIST SP 800-131A / EU CRA.",
+          "evidence": "bin/ipcam.bin",
+          "mandates": [
+            "NIST-SP-800-131A",
+            "EU-CRA-AnnexI",
+            "Matter-1.4-Sec"
+          ]
+        },
+        {
+          "rule_id": "X2_CRYPTO_LIB_ORPHAN",
+          "domain": "CROSS-BOM",
+          "severity": "HIGH",
+          "automation": "AUTOMATED",
+          "subject": "cbom-sbom-link",
+          "message": "Cross-BOM violation: CBOM/device uses cryptographic primitives, but SBOM declares zero cryptographic libraries (e.g., mbedtls/openssl/wolfssl).",
+          "evidence": "crypto=['3DES', 'SHA-1', 'TLS-1.1']",
+          "mandates": [
+            "OMB-M-23-02",
+            "EU-CRA-AnnexI",
+            "SafeIoT-CrossBOM"
+          ]
+        },
+        {
+          "rule_id": "X4_BOM_FORMAT_SCHEMA_GAP",
+          "domain": "CROSS-BOM",
+          "severity": "MEDIUM",
+          "automation": "AUTOMATED",
+          "subject": "CycloneDX",
+          "message": "BOM fails NTIA/CycloneDX/SPDX minimum-element metadata requirements: missing supplier, serialNumber/spdxId, dependency_relationships.",
+          "evidence": "bom.json",
+          "mandates": [
+            "NTIA-MinElem",
+            "CycloneDX-1.6",
+            "SPDX-3.0"
+          ]
+        }
+      ]
+    },
+    {
+      "artifact_id": "12_smart_meter_shadow_crypto",
+      "bom_format": "CycloneDX 1.6",
+      "files_scanned": 1,
+      "counts": {
+        "SBOM": 2,
+        "CBOM": 5,
+        "AI-BOM": 0,
+        "CROSS-BOM": 1,
+        "TOTAL": 8
+      },
+      "triage_summary": {
+        "AUTOMATED": 7,
+        "HYBRID_MANUAL": 1,
+        "UNVERIFIABLE_STATIC": 0
+      },
+      "unverifiable_notes": [
+        "Hardware root-of-trust key storage (TEE/Secure Element fuses) cannot be verified purely from static firmware images.",
+        "Dynamically fetched cloud AI weights or runtime OTA models outside the firmware image require live network telemetry.",
+        "Training data licensing legality and consent records declared in AI-BOM require organizational audit beyond static hashing."
+      ],
+      "findings": [
+        {
+          "rule_id": "S1_MISSING_COMPONENT",
+          "domain": "SBOM",
+          "severity": "HIGH",
+          "automation": "AUTOMATED",
+          "subject": "mbedtls",
+          "message": "Component 'mbedtls' (v3.6.1) extracted from device artifact is absent from declared SBOM.",
+          "evidence": "firmware/meter.bin(binary_string)",
+          "mandates": [
+            "NTIA-MinElem",
+            "EO-14028",
+            "EU-CRA-AnnexI",
+            "FDA-524B"
+          ]
+        },
+        {
+          "rule_id": "S3_PHANTOM_COMPONENT",
+          "domain": "SBOM",
+          "severity": "MEDIUM",
+          "automation": "HYBRID_MANUAL",
+          "subject": "sqlite",
+          "message": "SBOM declares 'sqlite' v3.45.0, but zero supporting evidence was found in the firmware/SDK.",
+          "evidence": "declared_purl=pkg:generic/sqlite@3.45.0",
+          "mandates": [
+            "NTIA-MinElem",
+            "OMB-M-22-18"
+          ]
+        },
+        {
+          "rule_id": "C1_SHADOW_CRYPTO",
+          "domain": "CBOM",
+          "severity": "HIGH",
+          "automation": "AUTOMATED",
+          "subject": "DES",
+          "message": "Cryptographic primitive/protocol 'DES' extracted from device is undeclared in CBOM.",
+          "evidence": "firmware/meter.bin",
+          "mandates": [
+            "OMB-M-23-02",
+            "NSM-10",
+            "NIST-IR-8547",
+            "CycloneDX-1.6-CBOM"
+          ]
+        },
+        {
+          "rule_id": "C1_SHADOW_CRYPTO",
+          "domain": "CBOM",
+          "severity": "HIGH",
+          "automation": "AUTOMATED",
+          "subject": "MD5",
+          "message": "Cryptographic primitive/protocol 'MD5' extracted from device is undeclared in CBOM.",
+          "evidence": "firmware/meter.bin",
+          "mandates": [
+            "OMB-M-23-02",
+            "NSM-10",
+            "NIST-IR-8547",
+            "CycloneDX-1.6-CBOM"
+          ]
+        },
+        {
+          "rule_id": "C2_DEPRECATED_CRYPTO",
+          "domain": "CBOM",
+          "severity": "CRITICAL",
+          "automation": "AUTOMATED",
+          "subject": "DES",
+          "message": "Deprecated or insecure cryptographic primitive/protocol 'DES' violates NIST SP 800-131A / EU CRA.",
+          "evidence": "firmware/meter.bin",
+          "mandates": [
+            "NIST-SP-800-131A",
+            "EU-CRA-AnnexI",
+            "Matter-1.4-Sec"
+          ]
+        },
+        {
+          "rule_id": "C2_DEPRECATED_CRYPTO",
+          "domain": "CBOM",
+          "severity": "CRITICAL",
+          "automation": "AUTOMATED",
+          "subject": "MD5",
+          "message": "Deprecated or insecure cryptographic primitive/protocol 'MD5' violates NIST SP 800-131A / EU CRA.",
+          "evidence": "firmware/meter.bin",
+          "mandates": [
+            "NIST-SP-800-131A",
+            "EU-CRA-AnnexI",
+            "Matter-1.4-Sec"
+          ]
+        },
+        {
+          "rule_id": "C4_PQC_UNREADINESS",
+          "domain": "CBOM",
+          "severity": "MEDIUM",
+          "automation": "AUTOMATED",
+          "subject": "ECDSA-P256",
+          "message": "Quantum-vulnerable asymmetric primitive 'ECDSA-P256' lacks nistQuantumSecurityLevel and pqcMigrationPlan in CBOM.",
+          "evidence": "declared_cbom",
+          "mandates": [
+            "OMB-M-23-02",
+            "NSM-10",
+            "NIST-IR-8547"
+          ]
+        },
+        {
+          "rule_id": "X2_CRYPTO_LIB_ORPHAN",
+          "domain": "CROSS-BOM",
+          "severity": "HIGH",
+          "automation": "AUTOMATED",
+          "subject": "cbom-sbom-link",
+          "message": "Cross-BOM violation: CBOM/device uses cryptographic primitives, but SBOM declares zero cryptographic libraries (e.g., mbedtls/openssl/wolfssl).",
+          "evidence": "crypto=['DES', 'ECDSA-P256', 'MD5']",
+          "mandates": [
+            "OMB-M-23-02",
+            "EU-CRA-AnnexI",
+            "SafeIoT-CrossBOM"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-01T00:00:00Z",
+    "supplier": {
+      "name": "CardioBand Med"
+    }
+  },
+  "components": [
+    {
+      "type": "library",
+      "bom-ref": "pkg:generic/zephyr@3.7.0",
+      "name": "zephyr",
+      "version": "3.7.0",
+      "purl": "pkg:generic/zephyr@3.7.0",
+      "supplier": {
+        "name": "Upstream"
+      }
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:generic/tinycrypt@0.2.8",
+      "name": "tinycrypt",
+      "version": "0.2.8",
+      "purl": "pkg:generic/tinycrypt@0.2.8",
+      "supplier": {
+        "name": "Upstream"
+      }
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:generic/cmsis-nn@4.1.0",
+      "name": "cmsis-nn",
+      "version": "4.1.0",
+      "purl": "pkg:generic/cmsis-nn@4.1.0",
+      "supplier": {
+        "name": "Upstream"
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "AES-128-ECB",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {}
+      }
+    },
+    {
+      "type": "machine-learning-model",
+      "name": "ecg_arrhythmia_int8",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "deadbeefdeadbeefdeadbeefdeadbeefdeadbeefdeadbeefdeadbeefdeadbeef"
+        }
+      ],
+      "modelCard": {
+        "modelParameters": {
+          "format": "tflite",
+          "quantization": "INT8",
+          "datasets": []
+        },
+        "considerations": {
+          "useCases": "",
+          "privacyRisks": ""
+        }
+      }
+    }
+  ],
+  "serialNumber": "urn:uuid:00000000-0000-4000-8000-000000000003",
+  "dependencies": [
+    {
+      "ref": "pkg:generic/zephyr@3.7.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:generic/tinycrypt@0.2.8",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:generic/cmsis-nn@4.1.0",
+      "dependsOn": []
+    }
+  ]
+}

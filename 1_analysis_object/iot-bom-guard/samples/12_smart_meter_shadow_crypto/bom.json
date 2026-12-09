@@ -1,0 +1,52 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-01T00:00:00Z",
+    "supplier": {
+      "name": "GridPulse Metering"
+    }
+  },
+  "components": [
+    {
+      "type": "library",
+      "bom-ref": "pkg:generic/lwip@2.2.0",
+      "name": "lwip",
+      "version": "2.2.0",
+      "purl": "pkg:generic/lwip@2.2.0",
+      "supplier": {
+        "name": "Upstream"
+      }
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:generic/sqlite@3.45.0",
+      "name": "sqlite",
+      "version": "3.45.0",
+      "purl": "pkg:generic/sqlite@3.45.0",
+      "supplier": {
+        "name": "Upstream"
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "ECDSA-P256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {}
+      }
+    }
+  ],
+  "serialNumber": "urn:uuid:00000000-0000-4000-8000-000000000012",
+  "dependencies": [
+    {
+      "ref": "pkg:generic/lwip@2.2.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:generic/sqlite@3.45.0",
+      "dependsOn": []
+    }
+  ]
+}
